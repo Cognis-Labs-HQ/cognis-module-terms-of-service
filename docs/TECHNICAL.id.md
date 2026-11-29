@@ -19,6 +19,8 @@ Halaman Composer publik adalah `/terms-of-service`, `/privacy-policy`, dan `/eul
 
 Persetujuan harus mencakup seluruh versi terbit saat ini. Kumpulan salah bentuk atau tidak lengkap menghasilkan `400`; versi usang menghasilkan konflik. Versi historis yang tidak tersedia menghasilkan status perbandingan eksplisit, bukan perbedaan kosong.
 
+Endpoint perbandingan persetujuan menjalankan alur publik `terms-of-service:consentDiff` dengan urutan tahap `validate`, `execute`, dan `present`. ID hook milik modul adalah `terms-of-service:consentDiff.validate`, `terms-of-service:consentDiff.execute`, dan `terms-of-service:consentDiff.present`.
+
 ### Sintaks perintah terpasang
 
 ```text

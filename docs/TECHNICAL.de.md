@@ -19,6 +19,8 @@ Das Rechtsmodul veröffentlicht versioniertes Markdown und erfasst die ausdrück
 
 Zustimmung erfordert alle aktuell veröffentlichten Versionen. Fehlerhafte oder unvollständige Mengen liefern `400`; veraltete Versionen erzeugen einen Konflikt. Fehlende historische Fassungen liefern ein ausdrückliches Vergleichsergebnis statt einer leeren Differenz.
 
+Der Endpunkt für den Zustimmungsvergleich führt den veröffentlichten Ablauf `terms-of-service:consentDiff` mit den Phasen `validate`, `execute` und `present` in dieser Reihenfolge aus. Die Hook-IDs des Moduls lauten `terms-of-service:consentDiff.validate`, `terms-of-service:consentDiff.execute` und `terms-of-service:consentDiff.present`.
+
 ### Syntax installierter Befehle
 
 ```text

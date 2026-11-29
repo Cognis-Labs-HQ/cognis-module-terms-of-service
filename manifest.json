@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.21",
+    "version": "1.6.22",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -143,11 +143,11 @@
         },
         {
             "path": "api/index.js",
-            "sha256": "764c2fc3cfd2a318eb05b6c5e5eaf54ebdbef6f37f4cacc508c56762516008e9"
+            "sha256": "c6db618a49b9d2fafc0ba9bb67bba900bcecb916053e34fbcfdd6a8d3aba2dbe"
         },
         {
             "path": "api/reuse/action-flows.js",
-            "sha256": "b544132189aab0379735e7246e55ab5e0c7dc9c664e01c7fc1035b2aec4ce18e"
+            "sha256": "d9fb621df26e8a8552c5742836f80e27bb1897e17604dd8517f9e7721e565c07"
         },
         {
             "path": "api/reuse/http.js",
@@ -179,7 +179,7 @@
         },
         {
             "path": "api/tests/document-routes.test.js",
-            "sha256": "42ac3c70d1d8621b33016e5574c44565987ab67d83a74579c28e4833adef7cff"
+            "sha256": "9a9bbdd42be20593e75e5bce235f6a0bfb77fecaff7becdc227bc955cc3d430a"
         },
         {
             "path": "api/tests/documentation-content.test.js",
@@ -279,19 +279,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "989ca7544064b482b099b6fc3ee76ac9d8111a662997ab8612eee74a3f15a14b"
+            "sha256": "ab92e7826322d35d0051e39258e33d8ac4d490fbd69930881ee5cea458ac0824"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "1b66ec3b96406ac21d97b51ed139b5276f9270d0368827a88f78d5bc3e4949ba"
+            "sha256": "208579cd0c448766e072e0f6f42715e798b78e4a3429ad9072bc586fafe0b7dc"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "d56a548b681123bcdce6f51972c96fe734d8c5b4bd8d60a65c65c1acf5977db4"
+            "sha256": "26e64d77e909ff41b29b758a1367d280d3c257a12f946dfab31f82fd7dad2246"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "ee17ee5943c829bf3ba87bdd77e61d7a38a285f948a6adf374aca6435c2ee7aa"
+            "sha256": "e7ba271c22854cbd5ac349d78a9176caecfdeca25558e6e5da6e4b8c35f356ac"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -311,11 +311,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "8742778a1bd7bb2759dd224896e7d39c09585014fb0e5be809ac19b187e6dec5"
+            "sha256": "ed7a61602c2df034fe0335c7bd25b829e5dd5edd6ca1df88ca0c98991be3fff0"
         },
         {
             "path": "package.json",
-            "sha256": "51287724df1a6a5ab1a9f67329657d53bcd79aff79d6f16dc11427a23faac529"
+            "sha256": "59c2747098586f7831c9f873ffa4a77b333c6a0c9dd66d4d0754781fbc6d2646"
         },
         {
             "path": "routes.json",

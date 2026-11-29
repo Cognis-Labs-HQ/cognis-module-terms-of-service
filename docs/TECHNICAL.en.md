@@ -19,6 +19,8 @@ Public Composer pages are `/terms-of-service`, `/privacy-policy` and `/eula`. Th
 
 Consent requires every currently published version. Malformed/incomplete sets return `400`; stale versions conflict rather than authorizing old acceptance. An unavailable historical version produces an explicit comparison result, not an empty difference.
 
+The consent comparison endpoint runs the published `terms-of-service:consentDiff` flow in `validate`, `execute`, `present` order. The owned hook IDs are `terms-of-service:consentDiff.validate`, `terms-of-service:consentDiff.execute`, and `terms-of-service:consentDiff.present`.
+
 ### Installed command syntax
 
 ```text

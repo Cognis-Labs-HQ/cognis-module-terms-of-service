@@ -19,6 +19,8 @@
 
 同意には現在公開中のすべての版が必要です。不正または不足する組み合わせは `400`、古い版は競合となります。履歴を取得できない場合は空の差分ではなく、比較できないことを明示します。
 
+同意バージョンを比較するエンドポイントは、公開フロー `terms-of-service:consentDiff` の `validate`、`execute`、`present` を順に実行します。モジュールのフック ID は `terms-of-service:consentDiff.validate`、`terms-of-service:consentDiff.execute`、`terms-of-service:consentDiff.present` です。
+
 ### インストール済みコマンドの構文
 
 ```text
