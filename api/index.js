@@ -99,9 +99,10 @@ export function registerApi(router, ctx) {
                 validate: validateDocument,
                 execute: (slug) => store.listConsentForDocument(slug),
             },
-            consentDiff: {
+            consentDifference: {
+                flowId: "terms-of-service:consentDiff",
                 validate: validateAccount,
-                execute: (...args) => store.consentDiff(...args),
+                execute: (...args) => store.consentDifference(...args),
             },
             consentStatus: {
                 validate: validateAccount,

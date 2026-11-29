@@ -1,7 +1,7 @@
 export function createActionService(ctx, moduleId, operations, ready) {
     const service = {};
     for (const [action, operation] of Object.entries(operations)) {
-        const flowId = `${moduleId}:${action}`;
+        const flowId = operation.flowId ?? `${moduleId}:${action}`;
         ctx.registerFlow({
             id: flowId,
             stages: [
