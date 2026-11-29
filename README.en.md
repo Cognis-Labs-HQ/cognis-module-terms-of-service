@@ -4,7 +4,10 @@ Read published legal documents and give explicit consent to their current versio
 
 ## What You Can Do
 
-Open legal documents from footer links and review required agreements. Administrators can draft, preview and publish documents and inspect consent reports.
+- Read published Terms of Service, Privacy Policy and EULA from their footer links.
+- Inspect available changes since the version you accepted and explicitly accept each current required document.
+- Administrators can edit Markdown, preview drafts, publish versions and search account consent reports.
+- A preview or tutorial does not accept documents or publish a draft.
 
 ## Before You Start
 

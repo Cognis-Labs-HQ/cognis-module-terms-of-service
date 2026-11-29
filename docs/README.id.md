@@ -4,7 +4,10 @@ Baca dokumen hukum yang diterbitkan dan berikan persetujuan tegas untuk versi ya
 
 ## Yang Dapat Anda Lakukan
 
-Buka dokumen hukum dari tautan footer dan tinjau persetujuan wajib. Administrator dapat menyusun, mempratinjau, menerbitkan dokumen, serta memeriksa laporan persetujuan.
+- Baca Ketentuan Layanan, Kebijakan Privasi, dan EULA yang terbit melalui tautan footer.
+- Periksa perubahan sejak versi yang disetujui jika tersedia, lalu setujui setiap dokumen wajib terbaru secara tegas.
+- Administrator dapat menyunting Markdown, meninjau draf, menerbitkan versi, dan mencari laporan persetujuan akun.
+- Pratinjau atau tutorial tidak menyetujui dokumen maupun menerbitkan draf.
 
 ## Sebelum Memulai
 

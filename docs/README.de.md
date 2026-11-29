@@ -4,7 +4,10 @@ Lesen Sie veröffentlichte Rechtstexte und stimmen Sie deren aktuellen Fassungen
 
 ## Möglichkeiten
 
-Öffnen Sie Rechtstexte über Fußzeilenlinks und prüfen Sie erforderliche Vereinbarungen. Administratoren können Entwürfe erstellen, Vorschauen öffnen, veröffentlichen und Zustimmungsberichte lesen.
+- Veröffentlichte Nutzungsbedingungen, Datenschutzerklärung und EULA über Fußzeilenlinks lesen.
+- Verfügbare Änderungen seit der akzeptierten Fassung prüfen und jedem erforderlichen aktuellen Dokument ausdrücklich zustimmen.
+- Administratoren können Markdown bearbeiten, Entwürfe prüfen, Versionen veröffentlichen und Kontozustimmungen durchsuchen.
+- Eine Vorschau oder Anleitung akzeptiert oder veröffentlicht nichts.
 
 ## Vor dem Start
 
