@@ -26,7 +26,7 @@ After the final file change, run `npm run manifest:hashes`. The digest inventory
 
 Never import Cognis internals, sibling components, database drivers, auth implementations, gateways, adapters, or private package implementations. Pass authentication, authorization, persistence, request, logging, and UI behavior into handlers through a `ctx`-derived context. Route handlers validate and orchestrate; the owning capability executes provider-specific work. Browser consumers use gateway-owned UI clients rather than calling another gateway's API endpoints directly.
 
-Create meaningful orchestration as named flows with stable, ordered stage IDs. Extend a flow with removable stages instead of branching on a known component or editing its internals. A module may create a flow only when it owns that operation. Register everything through the scoped context so the host can track it. Preserve published stage IDs when updating an existing flow; apply the casing convention to new identifiers without adding aliases.
+Create meaningful orchestration as named flows with stable, ordered stage IDs. Extend a flow with removable stages instead of branching on a known component or editing its internals. A module may create a flow only when it owns that operation. Register everything through the scoped context so the host can track it.
 
 Register owned cleanup with `ctx.registerDisposer` when using host registrations that return a disposer, including health checks and keyring-data ownership. Return a disposer from `bootstrapModule` or export `teardownModule(ctx)` for resources scoped registration cannot remove. Export `uninstallModule(ctx, { deleteContent })` when the module persists content outside its checkout; preserve content unless `deleteContent` is true. When persisting account-owned data, contribute cleanup through the host deprovision flow and applicable keyring ownership contract, preserving unrelated shared content. Test install, enable-disable-enable, and uninstall paths. No route, static directory, UI contribution, capability, flow, stage, timer, listener, socket, or runtime script may survive teardown.
 
@@ -75,7 +75,7 @@ Build dashboard content with host page-composer and client-side router contracts
 
 Never navigate with `window.location.href`, `window.location.replace`, or `window.location.reload`. Use links for navigation and buttons for actions. Destructive actions use the host's destructive styling; cancellation is not destructive. Use host router, toast, error-popup, decision-popup, timestamp, theme, font, avatar, and focus contracts. Do not use `alert`, `confirm`, or `prompt`, write transient status into arbitrary DOM nodes, depend on browser console output for operational failures, copy host CSS, add CSS comments, or use emoji/platform glyphs where a themeable SVG is appropriate.
 
-Do not install or use Playwright; use existing browser tooling or a standalone Chromium/CDP check without a new browser dependency. Put every user-facing string in the German, English, Indonesian, and Japanese XML locale files with matching keys and genuine translations. Namespace localization keys with lowercase period-delimited words, including multiword module namespaces. For module ID `terms-of-service`, use `module.terms.of.service.admin.title`; do not rename the immutable module ID. Localize manifest metadata, page titles, subtitles, labels, errors, empty states, accessibility text, and CLI-facing output where the host contract supports it.
+Do not install or use Playwright; use existing browser tooling or a standalone Chromium/CDP check without a new browser dependency. Put every user-facing string in the German, English, Indonesian, and Japanese XML locale files with matching keys and genuine translations. Namespace keys to the module and use lowercase period-delimited words (for example `module.example.canvas.label`); do not use underscores or kebab-case between words. Localize manifest metadata, page titles, subtitles, labels, errors, empty states, accessibility text, and CLI-facing output where the host contract supports it.
 
 ## Tutorial coverage and maintenance
 
@@ -101,7 +101,7 @@ Use manifest `ui.preferences` and the module-owned `GET`/`PUT /api/v1/modules/<i
 
 Declare hard dependencies sparingly and prefer capability requirements or soft dependencies for optional integrations. Disabled modules must not run their normal bootstrap. Use a declared `disabledApi` entrypoint only when configuration must work while disabled, and register only routes explicitly allowed in that state.
 
-Translation namespaces are independent of immutable module IDs: use periods between every word, including tutorial keys, and keep namespace validation strict. Match each XML file’s existing sibling indentation and preserve translation values when formatting. Renaming translation keys must not rename tutorial owners or IDs, module IDs, UUIDs or capabilities. Persistence and cache keys are not localization keys: retain their established values and test upgrades with prepopulated server-confirmed state. Gate draft and publishing guidance on actual owner-tracked staged changes, preserve drafts on tutorial exit, and defer queued Save actions until the tutorial yields. Describe section navigation as section navigation, not document switching.
+Translation namespaces are independent of immutable module IDs: use periods between every word, including tutorial keys, and keep namespace validation strict. Match each XML file’s existing sibling indentation and preserve translation values when formatting. Renaming translation keys must not rename tutorial owners or IDs, module IDs, UUIDs or capabilities.
 
 ## Documentation bundles
 
@@ -113,7 +113,7 @@ Route runtime diagnostics through the host logging gateway. Never write directly
 
 ## Tests and quality
 
-Tests must run in this standalone repository with local fakes for host capabilities. Test public route, capability, flow, lifecycle, authorization, localization, and manifest contracts rather than Cognis or sibling implementations. Every behavior change requires tests, safe logging, and synchronized documentation. Keep localized documentation variants structurally and semantically synchronized. Avoid release version numbers in documentation except changelogs; describe public contracts and link manifests for current metadata.
+Tests must run in this standalone repository with local fakes for host capabilities. Test public route, capability, flow, lifecycle, authorization, localization, and manifest contracts rather than Cognis or sibling implementations. Every behavior change requires tests, safe logging, and synchronized documentation. Keep localized documentation variants structurally and semantically synchronized.
 
 Run all of the following before committing:
 
@@ -127,7 +127,7 @@ npm run check:manifest
 git diff --check
 ```
 
-Use the repository Prettier configuration: four-space indentation, double quotes in JavaScript, and trailing commas in multiline structures. Avoid tabs and trailing whitespace. Never wrap imports in `try`/`catch`. Do not add AI reasoning, session notes, or process commentary to product-facing files.
+Use the repository Prettier configuration: four spaces per indentation level (soft tabs), double quotes in JavaScript, and trailing commas in multiline structures. Never use literal tab characters for indentation; avoid trailing whitespace. Markdown and generated lockfiles retain their formatter conventions. Never wrap imports in `try`/`catch`. Do not add AI reasoning, session notes, or process commentary to product-facing files.
 
 ## Changelog entries
 
@@ -154,3 +154,13 @@ Template guidance baseline: [492b85b](https://github.com/Cognis-Labs-HQ/cognis-m
 Compose public legal pages through the page composer with shell suppression flags. Preserve versioned documents, consent enforcement and account-deletion ownership.
 
 Legal authoring guides must demonstrate Add for unpublished documents and a real Markdown edit/Preview branch without publishing. Independently choose a published document for compliance search, status filters and accepted/latest-version comparison; never require publication to invent tracker data.
+
+### Additional requirements
+
+Preserve published stage IDs when updating an existing flow; apply the casing convention to new identifiers without adding aliases.
+
+Avoid release version numbers in documentation except changelogs; describe public contracts and link manifests for current metadata.
+
+Persistence and cache keys are not localization keys: retain their established values and test upgrades with prepopulated server-confirmed state. Gate draft and publishing guidance on actual owner-tracked staged changes, preserve drafts on tutorial exit, and defer queued Save actions until the tutorial yields. Describe section navigation as section navigation, not document switching.
+
+Namespace localization keys with lowercase period-delimited words, including multiword module namespaces. For module ID `terms-of-service`, use `module.terms.of.service.admin.title`; do not rename the immutable module ID.
