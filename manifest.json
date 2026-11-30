@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.22",
+    "version": "1.6.23",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -210,10 +210,6 @@
             "sha256": "1008886fc8722bd499024b815150c7b800e889a5e7d1cd8516339bd609c15054"
         },
         {
-            "path": "api/tests/logging-boundary.test.js",
-            "sha256": "4932d2e7198cff80da061f3bbe79511f7839cce31277101256bd0712028962ae"
-        },
-        {
             "path": "api/tests/manifest-targets.test.js",
             "sha256": "ead5d55842241939d629b43556cb20f87590b6a6c4b8cd5ae3c3dd4a8f188dd6"
         },
@@ -311,11 +307,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "ed7a61602c2df034fe0335c7bd25b829e5dd5edd6ca1df88ca0c98991be3fff0"
+            "sha256": "9b0ad2541e5eac864b3516beee6abe2057494f7c9c69d7b719e57d2b2c0af445"
         },
         {
             "path": "package.json",
-            "sha256": "59c2747098586f7831c9f873ffa4a77b333c6a0c9dd66d4d0754781fbc6d2646"
+            "sha256": "ab7fa76f2c8591cf43a567931bcacafea4ceedac406fa99ebc5c87086fbf5282"
         },
         {
             "path": "routes.json",
@@ -374,6 +370,18 @@
             "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
         },
         {
+            "path": "tooling/tests/ambiguous-names.check.js",
+            "sha256": "90a9fb3da826889e7579c4293eb59f8a7454c95241348cdd71d9946d1cda63a5"
+        },
+        {
+            "path": "tooling/tests/fixtures/naming-cases.json",
+            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+        },
+        {
+            "path": "tooling/tests/logging-boundary.check.js",
+            "sha256": "1e60ecad9baa2b3976c922a1e3e2005bfa7ad3d062f81cd8da50e8673e8bc051"
+        },
+        {
             "path": "ui/app.js",
             "sha256": "11faedb33a4cd2a5954f9277fa26e47b7d71ebeb8e3ff053129751f9a5ed1bb1"
         },
@@ -430,20 +438,12 @@
             "sha256": "3f41d6c01c4648f097ab965cf639497bf727fb971e42b15fafb595183494818e"
         },
         {
-            "path": "ui/tests/ambiguous-names.test.js",
-            "sha256": "82aefaaefafa5916288c7ad02d60be1de85c0b371f7cf3fcf19a8c8271f92924"
-        },
-        {
             "path": "ui/tests/auth-footer.test.js",
             "sha256": "3a954cff9569d4326f5403e250bb6bf6ac5bfbaf1943e3f693e6a161e627514e"
         },
         {
             "path": "ui/tests/consent-footer-failures.test.js",
             "sha256": "25bac11df6f113815ddf405162c3073e2ec26d5611138cb19884881d086139c4"
-        },
-        {
-            "path": "ui/tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
         },
         {
             "path": "ui/tests/legal-ui.test.js",
