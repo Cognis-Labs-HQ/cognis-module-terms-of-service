@@ -47,7 +47,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "537fe46b8c01190e99e3a9e57fa0068a5778b9f466bb3f440128e9012274c90e"
+            "sha256": "aab4adcc37d3b74d300124ce2f0cd853c3f92b54ed4a8abe814b3c0ad3e59edf"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -99,7 +99,7 @@
         },
         {
             "path": ".github/workflows/ci.yml",
-            "sha256": "72f8046a3a1ed523cf75fb1a41c86d2f752b179fe7b6eb0c75f1829f8af01785"
+            "sha256": "790754821a78d3defb1074aafdefdf2d74c182fa28b813cf10631c02895f9658"
         },
         {
             "path": ".gitignore",
