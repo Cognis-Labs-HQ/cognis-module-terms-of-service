@@ -16,3 +16,4 @@ Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benu
 - [2111d07](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/2111d07b86bc21294edd45b97f189bf2d3c60f27)
 - [7f226d4](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/7f226d4e695044b31693416a9f004c0acd914086)
 - [e52063a](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/e52063a2cf5672da09294307b7e056b79fa74169)
+- [8de367c](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/8de367c34f02b23396879ee80dbf8dfa5ec467a0)
