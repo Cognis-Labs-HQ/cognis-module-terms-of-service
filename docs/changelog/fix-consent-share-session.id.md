@@ -4,7 +4,7 @@
 
 ## Batasi Persetujuan Pada Akun
 
-Share meminta persetujuan tamu sebelum memberikan akses. Modul menyediakan dokumen terbit kepada Share dan tetap memeriksa persetujuan pengguna yang menggunakan sesi akun.
+Terms of Service meminta tamu menyetujui dokumen terkini melalui alur pemuatan Share. Modul mengelola dialog dan memvalidasi tanggapan sebelum memberikan akses.
 
 ## Komit
 

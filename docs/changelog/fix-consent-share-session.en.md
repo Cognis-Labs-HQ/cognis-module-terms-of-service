@@ -4,7 +4,7 @@
 
 ## Keep Account Consent Scoped
 
-Share requires guest consent before granting access. The module supplies the published documents to Share and enforces account consent for viewers who retain their signed-in session.
+Terms of Service asks guests to accept the current published documents through the Share loading flow. The module owns the prompt and validates the response before access.
 
 ## Commits
 

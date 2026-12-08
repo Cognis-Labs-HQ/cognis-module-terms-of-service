@@ -93,4 +93,11 @@
     <string name="module.terms.of.service.tutorial.admin.filter.body">Klicken Sie auf Ausstehend für Konten ohne Zustimmung zur neuesten Version, Akzeptiert für bereits zustimmende Konten oder Alle, um den Statusfilter aufzuheben.</string>
     <string name="module.terms.of.service.tutorial.admin.versions.title">Akzeptierte Versionen vergleichen</string>
     <string name="module.terms.of.service.tutorial.admin.versions.body">Jede Zeile zeigt Konto, Zustimmungsstatus, akzeptierte Version und neueste veröffentlichte Version. Nach einer neuen Veröffentlichung reicht eine frühere Zustimmung nicht mehr aus. Ohne passende Zeilen leeren Sie die Suche oder wählen Alle.</string>
+    <string name="module.terms.of.service.tutorial.share.title">Hilfe zur Einwilligung</string>
+    <string name="module.terms.of.service.tutorial.share.documents.title">Dokumente lesen</string>
+    <string name="module.terms.of.service.tutorial.share.documents.body">Öffnen Sie jedes Dokument in einem neuen Tab, bevor Sie sich entscheiden.</string>
+    <string name="module.terms.of.service.tutorial.share.accept.title">Akzeptieren und fortfahren</string>
+    <string name="module.terms.of.service.tutorial.share.accept.body">Wählen Sie „Akzeptieren und fortfahren“, wenn Sie den aufgeführten Dokumenten zustimmen. Dadurch wird das freigegebene Element geöffnet.</string>
+    <string name="module.terms.of.service.tutorial.share.cancel.title">Ohne Zustimmung verlassen</string>
+    <string name="module.terms.of.service.tutorial.share.cancel.body">Mit „Abbrechen“ schließen Sie den Dialog. Über den Link können Sie die Dokumente erneut aufrufen.</string>
 </resources>

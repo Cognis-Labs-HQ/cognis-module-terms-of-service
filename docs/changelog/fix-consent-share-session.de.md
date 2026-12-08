@@ -4,7 +4,7 @@
 
 ## Einwilligung an das Konto binden
 
-Share verlangt vor dem Zugriff die Einwilligung von Gästen. Das Modul stellt Share die veröffentlichten Dokumente bereit und prüft weiterhin die Einwilligung angemeldeter Konten.
+Terms of Service verlangt bei veröffentlichten Bedingungen die Zustimmung von Gästen im Share-Ablauf. Das Modul verwaltet den Dialog und prüft die Antwort vor der Zugriffsfreigabe.
 
 ## Commits
 
