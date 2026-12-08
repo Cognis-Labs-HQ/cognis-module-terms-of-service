@@ -34,6 +34,7 @@
     <string name="module.terms.of.service.category.legal">Legal</string>
     <string name="module.terms.of.service.tag.legal">Legal</string>
     <string name="module.terms.of.service.tag.administration">Administration</string>
+    <string name="module.terms.of.service.consent.recorded">Your consent has been recorded.</string>
     <string name="module.terms.of.service.consent.title">Consent Required</string>
     <string name="module.terms.of.service.consent.prompt">You must accept the following to continue using Cognis.</string>
     <string name="module.terms.of.service.consent.new">New</string>

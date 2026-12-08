@@ -54,6 +54,8 @@ Snapshot persetujuan terkonfirmasi server dicakup per akun. Versi diketahui yang
 
 Nonaktif melepas hook, footer, dan polling. Penghapusan akun menghapus persetujuannya. Panduan pengguna/administrator mencakup pembacaan, penyuntingan/pratinjau tertunda, dan data kepatuhan yang ada tanpa menyetujui atau menerbitkan untuk pengguna.
 
+Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu. Panduan tamu bersifat opsional. Tindakan persetujuan tetap tersedia jika panduan gagal dimulai.
+
 ## Keamanan
 
 Penerbitan dan laporan seluruh akun memerlukan administrator; Markdown publik dapat dibaca anonim. Identitas persetujuan sesi berasal dari klaim, onboarding dari konteks operasi Auth, bukan ID akun klien. Persetujuan harus tegas dan mencakup versi terbaru yang persis. Pencabutan kredensial dan penulisan basis data terpisah; pembatalan terlambat tidak membatalkan tulisan yang sudah dikomit. Log tidak memuat isi dokumen atau kredensial. Diagnostik peramban dan galat terlokalisasi memakai kemampuan host.

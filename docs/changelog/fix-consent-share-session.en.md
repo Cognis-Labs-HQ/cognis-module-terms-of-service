@@ -6,6 +6,10 @@
 
 Terms of Service asks guests to accept the current published documents through the Share loading flow. The module owns the prompt and validates the response before access.
 
+## Confirm Legal Consent
+
+After the server accepts consent, the module shows a confirmation toast for both account and guest consent. The guest walkthrough is optional and a failure to start it leaves the consent actions available.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

@@ -54,6 +54,8 @@ Server-confirmed consent snapshots are account-scoped. A known unaccepted versio
 
 Disable removes scoped hooks, footer contributions and polling. Account deprovisioning removes that account’s consent. User and administrator guides cover published reading, staged editing/preview and existing compliance data; no guide accepts or publishes on the user’s behalf.
 
+After the server accepts consent, the module shows a confirmation toast for both account and guest consent. The guest walkthrough is optional and a failure to start it leaves the consent actions available.
+
 ## Security
 
 Publication and account-wide reports require administrator authorization; public Markdown is readable anonymously. Session consent derives identity from claims, onboarding from the Auth operation context, never client account IDs. Acceptance must be explicit and cover exact current versions. Credential revocation and a database write are separate operations; a late cancellation cannot roll back an already committed write. Logs exclude document contents and credentials. Browser diagnostics and localized failures use host capabilities.

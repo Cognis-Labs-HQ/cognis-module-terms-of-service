@@ -87,10 +87,16 @@ test("the legal provider owns the guest prompt and returns a response only after
         },
     };
     let respond;
+    const toasts = [];
     await mountProvider({
         signal: owner.signal,
         capabilities: {
-            get: (id) => (id === "ui:tutorials" ? tutorials : undefined),
+            get: (id) =>
+                id === "ui:tutorials"
+                    ? tutorials
+                    : id === "ui:showToast"
+                      ? (...args) => toasts.push(args)
+                      : undefined,
         },
         flowExists: (name) => name === flowId,
         extendFlow(flow, stage, hook, handler) {
@@ -106,10 +112,14 @@ test("the legal provider owns the guest prompt and returns a response only after
     assert.equal(await respond({ id: "fixture:other" }), null);
     assert.equal(prompts.length, 0);
     helpClicked = true;
-    assert.deepEqual(await respond(), {
-        status: "ready",
-        response: "fixture-revision",
-    });
+    const decision = await respond();
+    assert.equal(decision.status, "ready");
+    assert.equal(decision.response, "fixture-revision");
+    assert.deepEqual(toasts, []);
+    decision.onSubmitted();
+    assert.deepEqual(toasts, [
+        ["module.terms.of.service.consent.recorded", { variant: "success" }],
+    ]);
     assert.match(prompts[0].body, /href="\/terms-of-service"/);
     assert.equal(starts, 2);
     assert.equal(disposals, 1);

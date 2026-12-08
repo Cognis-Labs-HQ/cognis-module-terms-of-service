@@ -54,6 +54,8 @@ Serverbestätigte Zustimmungsschnappschüsse sind kontogebunden. Eine bekannte u
 
 Deaktivierung entfernt Hooks, Fußzeilen und Abfragen. Kontolöschung entfernt dessen Zustimmung. Nutzer- und Administratorführer behandeln Lesen, gestuftes Bearbeiten/Vorschau und bestehende Berichte, ohne stellvertretend zu akzeptieren oder zu veröffentlichen.
 
+Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an. Die Gastführung ist optional. Auch bei einem Fehler bleiben die Einwilligungsaktionen verfügbar.
+
 ## Sicherheit
 
 Veröffentlichung und kontoweite Berichte erfordern Administratorrechte; öffentliches Markdown ist anonym lesbar. Sitzungszustimmung nutzt Claims, Onboarding den Auth-Operationskontext und niemals clientseitige Konto-IDs. Zustimmung muss ausdrücklich und für genaue aktuelle Versionen erfolgen. Widerruf von Zugangsdaten und Datenbankschreiben sind getrennt; spätes Abbrechen kann bestätigte Schreibvorgänge nicht zurückrollen. Protokolle enthalten weder Texte noch Zugangsdaten. Browserdiagnosen und übersetzte Fehler verwenden Host-Fähigkeiten.

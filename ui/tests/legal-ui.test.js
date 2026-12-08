@@ -173,7 +173,7 @@ test("consent is enforced during registration and authenticated sessions", () =>
     assert.match(enforcement, /event\.stopPropagation\(\)/);
     assert.match(
         enforcement,
-        /if \(status\.accepted && !status\.required\) return true/,
+        /if \(status\.accepted && !status\.required\) \{[\s\S]*?consent\.recorded[\s\S]*?variant: "success"[\s\S]*?return true;/,
     );
     assert.match(
         uiRegistration,

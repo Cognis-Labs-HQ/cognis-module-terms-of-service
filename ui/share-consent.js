@@ -31,7 +31,19 @@ export function mountProvider(ctx) {
                 ({ path, titleKey }) =>
                     `<li><a href="${escapeHtml(path)}" target="_blank" rel="noopener noreferrer">${escapeHtml(i18n.t(titleKey))}</a></li>`,
             );
-            const guide = await prepareShareConsentGuide(ctx, lifetime, i18n);
+            let guide;
+            try {
+                guide = await prepareShareConsentGuide(ctx, lifetime, i18n);
+            } catch (error) {
+                ctx.capabilities.get("ui:log")?.(
+                    "error",
+                    "terms_share_consent_tutorial_unavailable",
+                    {
+                        component: "terms-of-service",
+                        errorName: error?.name,
+                    },
+                );
+            }
             let action;
             try {
                 action = await openPopup({
@@ -92,7 +104,17 @@ export function mountProvider(ctx) {
                 guide?.dispose();
             }
             return action === "accept" && !lifetime.aborted
-                ? { status: "ready", response: revision }
+                ? {
+                      status: "ready",
+                      response: revision,
+                      onSubmitted: () =>
+                          ctx.capabilities.get("ui:showToast")?.(
+                              i18n.t(
+                                  "module.terms.of.service.consent.recorded",
+                              ),
+                              { variant: "success" },
+                          ),
+                  }
                 : { status: "cancelled" };
         },
     );

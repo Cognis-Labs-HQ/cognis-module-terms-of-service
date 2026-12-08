@@ -366,7 +366,13 @@ export async function mountProvider(uiCtx) {
                     window.dispatchEvent(
                         new CustomEvent("terms-of-service:consent-recorded"),
                     );
-                    if (status.accepted && !status.required) return true;
+                    if (status.accepted && !status.required) {
+                        uiCtx.capabilities.get("ui:showToast")?.(
+                            i18n.t("module.terms.of.service.consent.recorded"),
+                            { variant: "success" },
+                        );
+                        return true;
+                    }
                 } else {
                     if (response.status === 400) {
                         const showToast =

@@ -6,6 +6,10 @@
 
 Terms of Service verlangt bei veröffentlichten Bedingungen die Zustimmung von Gästen im Share-Ablauf. Das Modul verwaltet den Dialog und prüft die Antwort vor der Zugriffsfreigabe.
 
+## Einwilligung bestätigen
+
+Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an. Die Gastführung ist optional. Auch bei einem Fehler bleiben die Einwilligungsaktionen verfügbar.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

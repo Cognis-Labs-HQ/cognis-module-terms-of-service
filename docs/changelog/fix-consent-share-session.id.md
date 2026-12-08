@@ -6,6 +6,10 @@
 
 Terms of Service meminta tamu menyetujui dokumen terkini melalui alur pemuatan Share. Modul mengelola dialog dan memvalidasi tanggapan sebelum memberikan akses.
 
+## Konfirmasi Persetujuan
+
+Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu. Panduan tamu bersifat opsional. Tindakan persetujuan tetap tersedia jika panduan gagal dimulai.
+
 ## Komit
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)
