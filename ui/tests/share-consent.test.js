@@ -11,8 +11,7 @@ let disposals = 0;
 const targets = new Map();
 const tutorials = {
     version: 1,
-    owner(_id, options) {
-        assert.equal(options.allowGuest, true);
+    owner() {
         return {
             async target(id, definition) {
                 targets.set(id, definition);
@@ -44,6 +43,9 @@ const resources = {
             activePopup = {
                 isConnected: true,
                 classList: { contains: () => true },
+                setAttribute: (name) => {
+                    activePopup.marker = name;
+                },
                 querySelector: (selector) => ({ selector }),
             };
             options.onOpen(activePopup);
@@ -116,6 +118,7 @@ test("the legal provider owns the guest prompt and returns a response only after
     assert.equal(targets.size, 3);
     for (const step of guide.steps) {
         assert.equal(step.highlightNext, true);
+        assert.equal(step.popup, `[${activePopup.marker}]`);
         assert.equal(targets.get(step.id).resolve(), null);
     }
     helpClicked = false;

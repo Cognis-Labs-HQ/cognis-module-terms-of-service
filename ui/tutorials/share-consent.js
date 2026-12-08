@@ -1,4 +1,5 @@
 const prefix = "module.terms.of.service.tutorial.share";
+const popupMarker = "data-terms-share-consent-popup";
 
 const controls = {
     documents: "[data-guest-consent-documents]",
@@ -12,7 +13,6 @@ export async function prepareShareConsentGuide(ctx, signal, i18n) {
     const owner = api.owner("module.terms-of-service.share", {
         signal,
         i18n,
-        allowGuest: true,
     });
     let overlay;
     const visible = () =>
@@ -30,8 +30,8 @@ export async function prepareShareConsentGuide(ctx, signal, i18n) {
                 id,
                 target: target.id,
                 layer: "overlay",
+                popup: `[${popupMarker}]`,
                 highlightNext: true,
-                when: ({ targetAvailable }) => targetAvailable,
                 effects: { callout: true, arrow: true, spotlight: true },
                 titleKey: `${prefix}.${id}.title`,
                 bodyKey: `${prefix}.${id}.body`,
@@ -49,6 +49,7 @@ export async function prepareShareConsentGuide(ctx, signal, i18n) {
         return {
             bind: (element) => {
                 overlay = element;
+                overlay.setAttribute(popupMarker, "");
             },
             start: () => play.start(),
             dispose: owner.dispose,

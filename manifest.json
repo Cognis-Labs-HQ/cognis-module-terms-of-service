@@ -483,7 +483,7 @@
         },
         {
             "path": "ui/tests/share-consent.test.js",
-            "sha256": "870acc4d22827e808c6600e3f766b6b69e0dbb9735c55575d5d97d6b7770a352"
+            "sha256": "4bb842462eac0e6f76cae8fb7b4693a1d55fc5f481cc56d897e997c28e99d92d"
         },
         {
             "path": "ui/tests/tutorials.test.js",
@@ -507,7 +507,7 @@
         },
         {
             "path": "ui/tutorials/share-consent.js",
-            "sha256": "3ce426f86b6196372014758c6ad62246e7d0f0a2daf7b8719586aa1dc1f0e2b2"
+            "sha256": "95c6bbbb105a71aeb95e30780512f80b509a0ed2a45cecb4df4b8ab1f862236c"
         }
     ],
     "documentation": {
