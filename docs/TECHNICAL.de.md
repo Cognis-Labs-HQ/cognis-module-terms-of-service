@@ -44,7 +44,7 @@ Editoren trennen gestuftes Markdown vom veröffentlichten Text. Speichern veröf
 
 ### Zustimmung und Registrierung
 
-Bei Authentifizierung und fünfsekündiger Vordergrundaktualisierung wird jedes veröffentlichte Dokument unabhängig geprüft. Ein einzelner Pflichtdialog zeigt ausstehende Dokumente, erlaubt Absenden erst nach allen Kontrollkästchen und erfasst den vollständigen Versionssatz. Ablehnen verwendet Host-Logout. Öffentliche Rechtsseiten öffnen den Dialog nicht.
+Für die über `session:isAuthenticated` verifizierte Kontositzung wird bei der Authentifizierung und alle fünf Sekunden im Vordergrund jedes veröffentlichte Dokument unabhängig geprüft. Ein einzelner Pflichtdialog zeigt ausstehende Dokumente, erlaubt Absenden erst nach allen Kontrollkästchen und erfasst den vollständigen Versionssatz. Ablehnen verwendet Host-Logout. Öffentliche Rechtsseiten öffnen den Dialog nicht. Gäste mit einer auf die Freigabe beschränkten Sitzung verwenden keine Kontoeinwilligung. Bleibt eine Kontositzung auf einer geteilten Seite aktiv, gelten die üblichen Einwilligungsprüfungen.
 
 Die Registrierung trägt nur `terms-of-service:consent:status` und `terms-of-service:consent:record` über `auth:onboarding` Version eins bei. Auth liefert die verifizierte Identität und prüft Berechtigungsumfang/Lebensdauer. Das Modul prüft Autorität um asynchrone Arbeit; der Vorbereitungsablauf validiert nur und schreibt keine Zustimmung. Veröffentlichung und Zustimmung sind keine speicherübergreifende Transaktion: Eine gleichzeitige Veröffentlichung kann sofort neue Zustimmung verlangen. Eine verlorene Antwort beweist keinen Schreibabschluss.
 

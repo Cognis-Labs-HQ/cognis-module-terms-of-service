@@ -44,7 +44,7 @@ Editor memisahkan Markdown tertunda dari teks terbit. Simpan menerbitkan, Buang 
 
 ### Persetujuan dan pendaftaran
 
-Penegakan memeriksa setiap dokumen terbit secara mandiri saat autentikasi dan penyegaran latar depan lima detik. Dialog tunggal menampilkan dokumen tertunda, menonaktifkan kirim hingga seluruh kotak dipilih, dan mencatat semua versi terbit. Menolak memakai logout host. Halaman hukum publik tidak membuka dialog ini.
+Penegakan menggunakan sesi akun yang terverifikasi melalui `session:isAuthenticated` dan memeriksa setiap dokumen terbit secara mandiri saat autentikasi dan penyegaran latar depan lima detik. Dialog tunggal menampilkan dokumen tertunda, menonaktifkan kirim hingga seluruh kotak dipilih, dan mencatat semua versi terbit. Menolak memakai logout host. Halaman hukum publik tidak membuka dialog ini. Tamu dengan sesi berbagi terbatas tidak menggunakan persetujuan akun. Pengunjung yang tetap menggunakan sesi akun di halaman bersama menjalani pemeriksaan persetujuan seperti di halaman lain yang memerlukan masuk.
 
 Pendaftaran hanya menyumbangkan `terms-of-service:consent:status` dan `terms-of-service:consent:record` melalui kontrak `auth:onboarding` versi satu. Auth menyediakan akun terverifikasi dan memeriksa cakupan/umur kredensial. Modul memeriksa otoritas di sekitar pekerjaan asinkron; alur persiapan hanya memvalidasi, bukan mencatat persetujuan. Penerbitan dan persetujuan bukan transaksi lintas penyimpanan: penerbitan bersamaan dapat segera memerlukan persetujuan lagi. Respons hilang tidak membuktikan penulisan selesai.
 

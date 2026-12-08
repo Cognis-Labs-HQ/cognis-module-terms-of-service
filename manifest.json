@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.23",
+    "version": "1.6.24",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -275,19 +275,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "ab92e7826322d35d0051e39258e33d8ac4d490fbd69930881ee5cea458ac0824"
+            "sha256": "4e483b9568b0ca0010e519c6d94435d9e3289eb40b05b7485223a19a0b5c53f3"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "208579cd0c448766e072e0f6f42715e798b78e4a3429ad9072bc586fafe0b7dc"
+            "sha256": "7df2a88767d13488984834e96dc24f035cf749e9ef9c374bab4e17fa7283b45e"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "26e64d77e909ff41b29b758a1367d280d3c257a12f946dfab31f82fd7dad2246"
+            "sha256": "58467d37882275fbe4efbdfe9e6c2b7615a32d0a81d398b7e132cfe2806c6e36"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "e7ba271c22854cbd5ac349d78a9176caecfdeca25558e6e5da6e4b8c35f356ac"
+            "sha256": "78a93bb8af79e8356887bc5d970ac2344b2fed62476e434656907a476ca2314d"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -307,11 +307,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "9b0ad2541e5eac864b3516beee6abe2057494f7c9c69d7b719e57d2b2c0af445"
+            "sha256": "bf325f80dab08dfdd2e46c512aab2c4a451344a0ada01fd1d2ace3c8055b2e67"
         },
         {
             "path": "package.json",
-            "sha256": "ab7fa76f2c8591cf43a567931bcacafea4ceedac406fa99ebc5c87086fbf5282"
+            "sha256": "9d633258e85b6bdc0bb37a42c86c47015482975f089b502471b529b5a075954c"
         },
         {
             "path": "routes.json",
@@ -391,7 +391,7 @@
         },
         {
             "path": "ui/consent-enforcement.js",
-            "sha256": "c2569863eb838ed2f3f938a1f1530b048b3113e9d94ea322a510eed7a441b655"
+            "sha256": "ddc84a9fa9fb6e6add87ebb7e506003f7cf3f5e7f74ee85bded35c06188b1b11"
         },
         {
             "path": "ui/index.html",
@@ -443,7 +443,7 @@
         },
         {
             "path": "ui/tests/consent-footer-failures.test.js",
-            "sha256": "25bac11df6f113815ddf405162c3073e2ec26d5611138cb19884881d086139c4"
+            "sha256": "cf46c470819f36d3c6b84f6436ffc045f5ad5c88cd7ba473bbe70cdb418dfd08"
         },
         {
             "path": "ui/tests/legal-ui.test.js",
@@ -459,7 +459,7 @@
         },
         {
             "path": "ui/tests/provider-lifecycle.test.js",
-            "sha256": "81299a095b497cd5924032f89239f6dd9e253d6bb4e784313541dc64101b3814"
+            "sha256": "ecf8523b1e524cd5cf2daece98f343d3d28edbe5cb0498e7500c4edf7be3f45c"
         },
         {
             "path": "ui/tests/public-page-lifecycle.test.js",
