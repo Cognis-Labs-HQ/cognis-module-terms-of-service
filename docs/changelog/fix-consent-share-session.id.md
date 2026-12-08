@@ -4,7 +4,7 @@
 
 ## Batasi Persetujuan Pada Akun
 
-Tamu dengan sesi berbagi terbatas dapat membuka halaman bersama tanpa permintaan persetujuan akun. Pengunjung yang tetap menggunakan sesi akun harus menyelesaikan persetujuan yang diwajibkan.
+Share meminta persetujuan tamu sebelum memberikan akses. Modul menyediakan dokumen terbit kepada Share dan tetap memeriksa persetujuan pengguna yang menggunakan sesi akun.
 
 ## Komit
 

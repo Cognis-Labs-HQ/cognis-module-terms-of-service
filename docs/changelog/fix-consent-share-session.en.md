@@ -4,7 +4,7 @@
 
 ## Keep Account Consent Scoped
 
-A scoped guest can open a shared page without an account consent request. Viewers who retain a signed-in account session still complete any required consent.
+Share requires guest consent before granting access. The module supplies the published documents to Share and enforces account consent for viewers who retain their signed-in session.
 
 ## Commits
 

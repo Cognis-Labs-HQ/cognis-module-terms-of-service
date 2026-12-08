@@ -171,7 +171,7 @@
         },
         {
             "path": "api/tests/bootstrap.test.js",
-            "sha256": "30e3f9196f4f75699acebfb51c141a2f88b5fd5a36797cbd4bc5990e622e0d0d"
+            "sha256": "1d871d03b370690c6a6d33ad7bab06ecc4a117fd6321c4b6e45bb9f5b0a6abfc"
         },
         {
             "path": "api/tests/consent-errors.test.js",
@@ -247,7 +247,7 @@
         },
         {
             "path": "bootstrap.js",
-            "sha256": "a840f8f5a951b56a8b8892825e573834f613f559ffe8ffee2d3e53e54065a8f4"
+            "sha256": "cc74c3d281069a3414822f0bb93ef422271adbb03055768abaeaca932c0062e4"
         },
         {
             "path": "cli/index.js",
@@ -275,19 +275,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "4e483b9568b0ca0010e519c6d94435d9e3289eb40b05b7485223a19a0b5c53f3"
+            "sha256": "c536e73dde122214d9e12c1d48c4a499b0336eb9d573e0f4ee1c4c30150a17d6"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "7df2a88767d13488984834e96dc24f035cf749e9ef9c374bab4e17fa7283b45e"
+            "sha256": "6e5efa3bca97c6c31f2f4cd8c1c61e06ae177ad19e2036cc77924a62ac0bd11d"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "58467d37882275fbe4efbdfe9e6c2b7615a32d0a81d398b7e132cfe2806c6e36"
+            "sha256": "ec858561f94afee6acf7beecbfe8bc8126cec15f6d05de87a90e97e04b34a025"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "78a93bb8af79e8356887bc5d970ac2344b2fed62476e434656907a476ca2314d"
+            "sha256": "7a92e3f12e4c58ad93f260b7cb2668e3903cb77d6016b661ccf19f3a71d98dbb"
         },
         {
             "path": "docs/USAGE.de.md",

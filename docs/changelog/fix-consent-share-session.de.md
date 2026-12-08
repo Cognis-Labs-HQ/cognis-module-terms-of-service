@@ -4,7 +4,7 @@
 
 ## Einwilligung an das Konto binden
 
-Gäste mit einer auf die Freigabe beschränkten Sitzung öffnen geteilte Seiten ohne Anfrage zur Kontoeinwilligung. Wer eine angemeldete Kontositzung behält, erteilt weiterhin erforderliche Einwilligungen.
+Share verlangt vor dem Zugriff die Einwilligung von Gästen. Das Modul stellt Share die veröffentlichten Dokumente bereit und prüft weiterhin die Einwilligung angemeldeter Konten.
 
 ## Commits
 

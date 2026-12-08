@@ -26,6 +26,30 @@ export function bootstrapModule(ctx) {
     registerUi(ctx);
     const { store, ready } = registerApi(ctx.router, ctx);
     registerOnboarding(ctx, onboarding, store, ready);
+    if (ctx.flow.exists("share:loadGuestConsentDocuments")) {
+        const titleKeys = {
+            "terms-of-service": "module.terms.of.service.document.terms",
+            "privacy-policy": "module.terms.of.service.document.privacy",
+            eula: "module.terms.of.service.document.eula",
+        };
+        ctx.flow.extend(
+            "share:loadGuestConsentDocuments",
+            "collect",
+            { id: "terms-of-service:providePublishedDocuments" },
+            async () => {
+                await ready;
+                return (await store.listLatest())
+                    .filter((document) => document.version)
+                    .map(({ slug, path, version }) => ({
+                        path,
+                        version,
+                        titleKey: titleKeys[slug],
+                        stringsBaseUrl:
+                            "/static/modules/terms-of-service/languages",
+                    }));
+            },
+        );
+    }
     if (ctx.flow.exists("constructRegistrationUi")) {
         ctx.flow.extend(
             "constructRegistrationUi",

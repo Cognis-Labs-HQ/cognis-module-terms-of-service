@@ -1,9 +1,9 @@
-import { withActionFlows } from "./reuse/flow-runtime.js";
+import { createFlowRuntime, withActionFlows } from "./reuse/flow-runtime.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { bootstrapModule, uninstallModule } from "../../bootstrap.js";
 
-function context(registrations) {
+function context(registrations, published = {}) {
     const database = {
         async ensureTable() {},
         async executeCommand() {
@@ -37,8 +37,8 @@ function context(registrations) {
                 return {
                     createStore: () => ({
                         async ensureSchema() {},
-                        async getLatest() {
-                            return null;
+                        async getLatest(slug) {
+                            return published[slug] ?? null;
                         },
                         async publish() {},
                         async deleteAll() {},
@@ -206,4 +206,29 @@ test("missing onboarding host rejects bootstrap before publishing routes", () =>
         name === "auth:onboarding" ? undefined : getCapability(name);
     assert.throws(() => bootstrapModule(ctx), /auth:onboarding/);
     assert.deepEqual(registrations.api, []);
+});
+
+test("publishes only available legal documents through the host guest-consent flow", async () => {
+    const host = context(
+        { admin: [], api: [], authFooterPlugins: [], pages: [], plugins: [] },
+        {
+            "terms-of-service": {
+                slug: "terms-of-service",
+                version: "published-terms",
+            },
+        },
+    );
+    const runtime = createFlowRuntime();
+    const flowId = "share:loadGuestConsentDocuments";
+    runtime.registerFlow({ id: flowId, stages: ["collect"] });
+    bootstrapModule({ ...host, ...runtime });
+    const result = await runtime.flow.run(flowId);
+    assert.deepEqual(result.stageResults.collect.flat(), [
+        {
+            path: "/terms-of-service",
+            version: "published-terms",
+            titleKey: "module.terms.of.service.document.terms",
+            stringsBaseUrl: "/static/modules/terms-of-service/languages",
+        },
+    ]);
 });
