@@ -1,34 +1,40 @@
-const FIELD_NAME = "termsOfServiceConsent";
+import { openConsentDialog } from "./consent-dialog.js";
+import { importReuseModule, uiCtx } from "./reuse/resources.js";
 
-export function createRegistrationField({ i18n }) {
-    return {
-        id: "terms-of-service-consent",
-        name: FIELD_NAME,
-        type: "checkbox",
-        required: true,
-        label: `${i18n.t("module.terms.of.service.consent.signup.prefix")} ${i18n.t("module.terms.of.service.consent.signup.terms")}, ${i18n.t("module.terms.of.service.consent.signup.privacy")} ${i18n.t("module.terms.of.service.consent.signup.and")} ${i18n.t("module.terms.of.service.document.eula")}`,
-    };
+const { apiFetch } = await importReuseModule("api-client.js");
+
+export async function prepareRegistration({ i18n, signal }) {
+    const response = await apiFetch("/api/v1/modules/terms-of-service/public", {
+        signal,
+    });
+    if (!response.ok) throw new Error("consent_status_unavailable");
+    const { data: documents } = await response.json();
+    if (!Array.isArray(documents))
+        throw new Error("consent_status_unavailable");
+    if (documents.length === 0) return {};
+
+    const versions = Object.fromEntries(
+        documents.map(({ slug, version }) => [slug, version]),
+    );
+    const action = await openConsentDialog({
+        ctx: uiCtx,
+        i18n,
+        pendingDocuments: documents,
+        signal,
+        allowCancel: true,
+    });
+    return action === "submit" && !signal?.aborted ? versions : false;
 }
 
-export function validateRegistration({ values, i18n }) {
-    return values[FIELD_NAME] === true || values[FIELD_NAME] === "on"
-        ? null
-        : i18n.t("module.terms.of.service.consent.required");
-}
-
-export async function completeRegistration({ values, executeOnboarding }) {
-    if (values?.[FIELD_NAME] !== true && values?.[FIELD_NAME] !== "on")
-        throw new Error("consent_required");
+export async function completeRegistration({ prepared, executeOnboarding }) {
+    if (!prepared) throw new Error("consent_required");
     const status = await executeOnboarding(
         "terms-of-service:consent:status",
         {},
     );
     if (!status.required) return;
-    const versions = Object.fromEntries(
-        status.documents.map((document) => [document.slug, document.version]),
-    );
     await executeOnboarding("terms-of-service:consent:record", {
         accepted: true,
-        versions,
+        versions: prepared,
     });
 }

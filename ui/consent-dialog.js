@@ -13,6 +13,7 @@ export async function openConsentDialog({
     pendingDocuments,
     signal,
     accountActions = false,
+    allowCancel = false,
     guide,
 }) {
     await Promise.all([
@@ -128,6 +129,15 @@ export async function openConsentDialog({
             return true;
         },
         actions: [
+            ...(allowCancel
+                ? [
+                      {
+                          id: "cancel",
+                          label: i18n.t("ui.reuse.cancel"),
+                          variant: "neutral",
+                      },
+                  ]
+                : []),
             ...(accountActions
                 ? [
                       {

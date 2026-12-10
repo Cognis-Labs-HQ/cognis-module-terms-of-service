@@ -14,6 +14,10 @@ Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benu
 
 Gäste und angemeldete Personen verwenden denselben Pflichtdialog mit Kontrollkästchen für die Dokumente. Gäste können die Freigabe nach dem Absenden öffnen.
 
+## Dokumente einzeln bei der Registrierung prüfen
+
+„Konto erstellen“ öffnet vor der Kontoerstellung den gemeinsamen Einwilligungsdialog. Er verlinkt jedes veröffentlichte Dokument und speichert nur die geprüften und akzeptierten Versionen.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

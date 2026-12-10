@@ -14,6 +14,10 @@ Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan
 
 Tamu dan pengguna yang masuk memakai dialog persetujuan wajib dan kotak centang dokumen yang sama. Tamu dapat membuka item bersama setelah mengirim persetujuan.
 
+## Tinjau setiap dokumen saat mendaftar
+
+Tombol Buat akun membuka dialog persetujuan sebelum akun dibuat. Dialog menautkan setiap dokumen yang diterbitkan dan hanya mencatat versi yang telah ditinjau dan disetujui.
+
 ## Komit
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

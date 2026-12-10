@@ -14,6 +14,10 @@ After the server accepts consent, the module shows a confirmation toast for both
 
 Guests and signed-in users use the same required consent dialog and document checkboxes. Guests can open the share after submitting consent.
 
+## Review each document during registration
+
+Create Account opens the shared consent dialog before the account is created. The dialog links to every published document and records only the versions reviewed and accepted.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

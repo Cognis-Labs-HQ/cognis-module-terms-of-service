@@ -100,7 +100,7 @@ test("dirty tracker save publishes updates and sends a success toast", () => {
 });
 
 test("consent is enforced during registration and authenticated sessions", () => {
-    assert.match(registration, /createRegistrationField/);
+    assert.match(registration, /prepareRegistration/);
     assert.match(registration, /completeRegistration/);
     assert.match(enforcement, /authenticate-session/);
     assert.match(enforcement, /enforce-setup-requirements/);
