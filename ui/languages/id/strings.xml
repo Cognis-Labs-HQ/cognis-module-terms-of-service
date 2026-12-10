@@ -94,9 +94,4 @@
     <string name="module.terms.of.service.tutorial.admin.filter.body">Klik Tertunda untuk akun yang belum menyetujui versi terbaru, Disetujui untuk akun yang sudah menyetujuinya, atau Semua untuk menghapus filter status.</string>
     <string name="module.terms.of.service.tutorial.admin.versions.title">Bandingkan Versi Yang Disetujui</string>
     <string name="module.terms.of.service.tutorial.admin.versions.body">Setiap baris menampilkan akun, status persetujuan, versi yang disetujui, dan versi terbit terbaru. Persetujuan lama tetap tertunda setelah versi baru terbit. Jika tidak ada baris yang cocok, kosongkan pencarian atau pilih Semua.</string>
-    <string name="module.terms.of.service.tutorial.share.title">Bantuan Persetujuan Tamu</string>
-    <string name="module.terms.of.service.tutorial.share.documents.title">Tinjau Dokumen</string>
-    <string name="module.terms.of.service.tutorial.share.documents.body">Buka setiap dokumen di tab baru untuk membacanya sebelum memutuskan.</string>
-    <string name="module.terms.of.service.tutorial.share.accept.title">Terima dan Lanjutkan</string>
-    <string name="module.terms.of.service.tutorial.share.accept.body">Centang setiap kotak setelah menyetujui dokumen terkait. Lalu pilih Kirim untuk membuka item bersama.</string>
 </resources>

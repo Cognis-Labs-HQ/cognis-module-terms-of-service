@@ -8,7 +8,7 @@ Terms of Service meminta tamu menyetujui dokumen terkini melalui alur pemuatan S
 
 ## Konfirmasi Persetujuan
 
-Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu. Panduan tamu bersifat opsional. Tindakan persetujuan tetap tersedia jika panduan gagal dimulai.
+Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu.
 
 ## Persetujuan pada Tautan Bersama
 
@@ -17,6 +17,10 @@ Tamu dan pengguna yang masuk memakai dialog persetujuan wajib dan kotak centang 
 ## Tinjau setiap dokumen saat mendaftar
 
 Tombol Buat akun membuka dialog persetujuan sebelum akun dibuat. Dialog menautkan setiap dokumen yang diterbitkan dan hanya mencatat versi yang telah ditinjau dan disetujui.
+
+## Hapus panduan dari dialog persetujuan
+
+Dialog persetujuan langsung menampilkan dokumen yang diterbitkan dan kontrol persetujuan.
 
 ## Komit
 

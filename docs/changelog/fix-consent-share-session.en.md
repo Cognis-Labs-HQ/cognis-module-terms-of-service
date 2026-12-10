@@ -8,7 +8,7 @@ Terms of Service asks guests to accept the current published documents through t
 
 ## Confirm Legal Consent
 
-After the server accepts consent, the module shows a confirmation toast for both account and guest consent. The guest walkthrough is optional and a failure to start it leaves the consent actions available.
+After the server accepts consent, the module shows a confirmation toast for both account and guest consent.
 
 ## Keep consent in the share flow
 
@@ -17,6 +17,10 @@ Guests and signed-in users use the same required consent dialog and document che
 ## Review each document during registration
 
 Create Account opens the shared consent dialog before the account is created. The dialog links to every published document and records only the versions reviewed and accepted.
+
+## Remove the consent popup tutorial
+
+The consent popup presents the published documents and consent controls directly.
 
 ## Commits
 

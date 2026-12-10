@@ -8,7 +8,7 @@ Terms of Service verlangt bei veröffentlichten Bedingungen die Zustimmung von G
 
 ## Einwilligung bestätigen
 
-Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an. Die Gastführung ist optional. Auch bei einem Fehler bleiben die Einwilligungsaktionen verfügbar.
+Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an.
 
 ## Einwilligung bei Freigaben
 
@@ -17,6 +17,10 @@ Gäste und angemeldete Personen verwenden denselben Pflichtdialog mit Kontrollk�
 ## Dokumente einzeln bei der Registrierung prüfen
 
 „Konto erstellen“ öffnet vor der Kontoerstellung den gemeinsamen Einwilligungsdialog. Er verlinkt jedes veröffentlichte Dokument und speichert nur die geprüften und akzeptierten Versionen.
+
+## Anleitung aus dem Einwilligungsdialog entfernen
+
+Der Einwilligungsdialog zeigt die veröffentlichten Dokumente und die Bedienelemente zur Einwilligung direkt an.
 
 ## Commits
 

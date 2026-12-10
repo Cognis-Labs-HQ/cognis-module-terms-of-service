@@ -14,7 +14,6 @@ export async function openConsentDialog({
     signal,
     accountActions = false,
     allowCancel = false,
-    guide,
 }) {
     await Promise.all([
         ensurePageStylesheet(
@@ -43,19 +42,7 @@ export async function openConsentDialog({
                     .join("")}</div>`,
         variant: "warning",
         mandatory: true,
-        headerActions: guide
-            ? [
-                  {
-                      id: "help",
-                      label: i18n.t(
-                          "module.terms.of.service.tutorial.share.title",
-                      ),
-                      icon: "?",
-                  },
-              ]
-            : [],
         onOpen(overlay) {
-            guide?.bind(overlay);
             const consentCheckboxes = Array.from(
                 overlay.querySelectorAll("[data-consent-document]"),
             );
@@ -89,26 +76,7 @@ export async function openConsentDialog({
                     i18n.t("module.terms.of.service.consent.decline.hint"),
                 );
         },
-        async onAction(actionId, overlay) {
-            if (actionId === "help") {
-                try {
-                    await guide.start();
-                } catch (error) {
-                    ctx.capabilities.get("ui:log")?.(
-                        "error",
-                        "terms_share_consent_tutorial_failed",
-                        {
-                            component: "terms-of-service",
-                            errorName: error?.name,
-                        },
-                    );
-                    ctx.capabilities.get("ui:showToast")?.(
-                        i18n.t("ui.tutorial.error"),
-                        { variant: "error" },
-                    );
-                }
-                return false;
-            }
+        onAction(actionId, overlay) {
             if (actionId !== "submit") return true;
             const checked = Array.from(
                 overlay.querySelectorAll("[data-consent-document]"),

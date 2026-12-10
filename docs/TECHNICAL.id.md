@@ -44,7 +44,7 @@ Editor memisahkan Markdown tertunda dari teks terbit. Simpan menerbitkan, Buang 
 
 ### Persetujuan dan pendaftaran
 
-Penegakan menggunakan sesi akun yang terverifikasi melalui `session:isAuthenticated` dan memeriksa setiap dokumen terbit secara mandiri saat autentikasi dan penyegaran latar depan lima detik. Dialog tunggal menampilkan dokumen tertunda, menonaktifkan kirim hingga seluruh kotak dipilih, dan mencatat semua versi terbit. Menolak memakai logout host. Halaman hukum publik tidak membuka dialog ini. Saat dokumen hukum telah diterbitkan, modul memeriksa persetujuan tamu pada tahap `checkRequirements` di `share:loadContent`. Revisi ditentukan oleh versi dokumen dan identitas tautan. Modul memiliki dialog lokal melalui `share:respondToContentRequirement` dan memvalidasi revisi yang dikirim sebelum konten dapat dibuka. Dialog persetujuan tamu menyediakan panduan untuk membaca dokumen, menerima dan membuka item bersama. Target dan tindakan bantuan terikat pada dialog yang sedang terbuka.
+Penegakan menggunakan sesi akun yang terverifikasi melalui `session:isAuthenticated` dan memeriksa setiap dokumen terbit secara mandiri saat autentikasi dan penyegaran latar depan lima detik. Dialog tunggal menampilkan dokumen tertunda, menonaktifkan kirim hingga seluruh kotak dipilih, dan mencatat semua versi terbit. Menolak memakai logout host. Halaman hukum publik tidak membuka dialog ini. Saat dokumen hukum telah diterbitkan, modul memeriksa persetujuan tamu pada tahap `checkRequirements` di `share:loadContent`. Revisi ditentukan oleh versi dokumen dan identitas tautan. Modul memiliki dialog lokal melalui `share:respondToContentRequirement` dan memvalidasi revisi yang dikirim sebelum konten dapat dibuka.
 
 Tombol Buat akun membuka dialog persetujuan sebelum akun dibuat. Dialog menautkan setiap dokumen yang diterbitkan dan hanya mencatat versi yang telah ditinjau dan disetujui. Pendaftaran hanya menyumbangkan `terms-of-service:consent:status` dan `terms-of-service:consent:record` melalui kontrak `auth:onboarding` versi satu. Auth menyediakan akun terverifikasi dan memeriksa cakupan/umur kredensial. Modul memeriksa otoritas di sekitar pekerjaan asinkron; alur persiapan hanya memvalidasi, bukan mencatat persetujuan. Penerbitan dan persetujuan bukan transaksi lintas penyimpanan: penerbitan bersamaan dapat segera memerlukan persetujuan lagi. Respons hilang tidak membuktikan penulisan selesai.
 
@@ -54,7 +54,7 @@ Snapshot persetujuan terkonfirmasi server dicakup per akun. Versi diketahui yang
 
 Nonaktif melepas hook, footer, dan polling. Penghapusan akun menghapus persetujuannya. Panduan pengguna/administrator mencakup pembacaan, penyuntingan/pratinjau tertunda, dan data kepatuhan yang ada tanpa menyetujui atau menerbitkan untuk pengguna.
 
-Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu. Panduan tamu bersifat opsional. Tindakan persetujuan tetap tersedia jika panduan gagal dimulai.
+Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu.
 
 Tamu dan pengguna yang masuk memakai dialog persetujuan wajib dan kotak centang dokumen yang sama. Tamu dapat membuka item bersama setelah mengirim persetujuan.
 
