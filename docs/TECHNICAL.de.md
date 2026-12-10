@@ -44,7 +44,7 @@ Editoren trennen gestuftes Markdown vom veröffentlichten Text. Speichern veröf
 
 ### Zustimmung und Registrierung
 
-Für die über `session:isAuthenticated` verifizierte Kontositzung wird bei der Authentifizierung und alle fünf Sekunden im Vordergrund jedes veröffentlichte Dokument unabhängig geprüft. Ein einzelner Pflichtdialog zeigt ausstehende Dokumente, erlaubt Absenden erst nach allen Kontrollkästchen und erfasst den vollständigen Versionssatz. Ablehnen verwendet Host-Logout. Öffentliche Rechtsseiten öffnen den Dialog nicht. Sind Rechtsdokumente veröffentlicht, prüft das Modul die Einwilligung von Gästen in `checkRequirements` des Ablaufs `share:loadContent`. Die Dokumentversionen und die Freigabe bestimmen die Revision. Das Modul steuert den lokalisierten Dialog über `share:respondToContentRequirement` und prüft die übermittelte Revision vor dem Zugriff serverseitig. Die Einwilligung für Gäste bietet eine Anleitung zum Lesen der Dokumente, zum Akzeptieren und Öffnen des freigegebenen Elements oder zum Abbrechen. Ziele und Hilfeaktionen gehören zum geöffneten Dialog.
+Für die über `session:isAuthenticated` verifizierte Kontositzung wird bei der Authentifizierung und alle fünf Sekunden im Vordergrund jedes veröffentlichte Dokument unabhängig geprüft. Ein einzelner Pflichtdialog zeigt ausstehende Dokumente, erlaubt Absenden erst nach allen Kontrollkästchen und erfasst den vollständigen Versionssatz. Ablehnen verwendet Host-Logout. Öffentliche Rechtsseiten öffnen den Dialog nicht. Sind Rechtsdokumente veröffentlicht, prüft das Modul die Einwilligung von Gästen in `checkRequirements` des Ablaufs `share:loadContent`. Die Dokumentversionen und die Freigabe bestimmen die Revision. Das Modul steuert den lokalisierten Dialog über `share:respondToContentRequirement` und prüft die übermittelte Revision vor dem Zugriff serverseitig. Die Einwilligung für Gäste bietet eine Anleitung zum Lesen der Dokumente, zum Akzeptieren und Öffnen des freigegebenen Elements. Ziele und Hilfeaktionen gehören zum geöffneten Dialog.
 
 Die Registrierung trägt nur `terms-of-service:consent:status` und `terms-of-service:consent:record` über `auth:onboarding` Version eins bei. Auth liefert die verifizierte Identität und prüft Berechtigungsumfang/Lebensdauer. Das Modul prüft Autorität um asynchrone Arbeit; der Vorbereitungsablauf validiert nur und schreibt keine Zustimmung. Veröffentlichung und Zustimmung sind keine speicherübergreifende Transaktion: Eine gleichzeitige Veröffentlichung kann sofort neue Zustimmung verlangen. Eine verlorene Antwort beweist keinen Schreibabschluss.
 
@@ -55,6 +55,8 @@ Serverbestätigte Zustimmungsschnappschüsse sind kontogebunden. Eine bekannte u
 Deaktivierung entfernt Hooks, Fußzeilen und Abfragen. Kontolöschung entfernt dessen Zustimmung. Nutzer- und Administratorführer behandeln Lesen, gestuftes Bearbeiten/Vorschau und bestehende Berichte, ohne stellvertretend zu akzeptieren oder zu veröffentlichen.
 
 Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an. Die Gastführung ist optional. Auch bei einem Fehler bleiben die Einwilligungsaktionen verfügbar.
+
+Gäste und angemeldete Personen verwenden denselben Pflichtdialog mit Kontrollkästchen für die Dokumente. Gäste können die Freigabe nach dem Absenden öffnen.
 
 ## Sicherheit
 

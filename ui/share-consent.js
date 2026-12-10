@@ -1,11 +1,8 @@
+import { openConsentDialog } from "./consent-dialog.js";
 import { prepareShareConsentGuide } from "./tutorials/share-consent.js";
 import { importReuseModule } from "./reuse/resources.js";
 
-const [{ createI18n }, { openPopup }, { escapeHtml }] = await Promise.all([
-    importReuseModule("i18n.js"),
-    importReuseModule("popup.js"),
-    importReuseModule("escape-html.js"),
-]);
+const { createI18n } = await importReuseModule("i18n.js");
 
 export function mountProvider(ctx) {
     const flowId = "share:respondToContentRequirement";
@@ -27,10 +24,6 @@ export function mountProvider(ctx) {
                 ],
             });
             if (lifetime.aborted) return { status: "cancelled" };
-            const links = documents.map(
-                ({ path, titleKey }) =>
-                    `<li><a href="${escapeHtml(path)}" target="_blank" rel="noopener noreferrer">${escapeHtml(i18n.t(titleKey))}</a></li>`,
-            );
             let guide;
             try {
                 guide = await prepareShareConsentGuide(ctx, lifetime, i18n);
@@ -46,64 +39,17 @@ export function mountProvider(ctx) {
             }
             let action;
             try {
-                action = await openPopup({
+                action = await openConsentDialog({
+                    ctx,
+                    i18n,
+                    pendingDocuments: documents,
                     signal: lifetime,
-                    title: i18n.t("module.terms.of.service.consent.title"),
-                    body: `<p>${escapeHtml(i18n.t("module.terms.of.service.consent.prompt"))}</p><ul data-guest-consent-documents>${links.join("")}</ul>`,
-                    headerActions: guide
-                        ? [
-                              {
-                                  id: "help",
-                                  label: i18n.t(
-                                      "module.terms.of.service.tutorial.share.title",
-                                  ),
-                              },
-                          ]
-                        : [],
-                    onOpen: (overlay) => guide?.bind(overlay),
-                    async onAction(actionId) {
-                        if (actionId !== "help") return true;
-                        try {
-                            await guide?.start();
-                        } catch (error) {
-                            const log = ctx.capabilities.get("ui:log");
-                            log?.(
-                                "error",
-                                "terms_share_consent_tutorial_failed",
-                                {
-                                    component: "terms-of-service",
-                                    operation: "startGuestConsentTutorial",
-                                    errorName: error?.name,
-                                },
-                            );
-                            ctx.capabilities.get("ui:showToast")?.(
-                                i18n.t("ui.tutorial.error"),
-                                { variant: "error" },
-                            );
-                        }
-                        return false;
-                    },
-                    actions: [
-                        {
-                            id: "accept",
-                            label: i18n.t(
-                                "module.terms.of.service.consent.accept",
-                            ),
-                            variant: "confirm",
-                        },
-                        {
-                            id: "cancel",
-                            label: i18n.t(
-                                "module.terms.of.service.action.cancel",
-                            ),
-                            variant: "neutral",
-                        },
-                    ],
+                    guide,
                 });
             } finally {
                 guide?.dispose();
             }
-            return action === "accept" && !lifetime.aborted
+            return action === "submit" && !lifetime.aborted
                 ? {
                       status: "ready",
                       response: revision,

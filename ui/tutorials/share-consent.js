@@ -2,9 +2,8 @@ const prefix = "module.terms.of.service.tutorial.share";
 const popupMarker = "data-terms-share-consent-popup";
 
 const controls = {
-    documents: "[data-guest-consent-documents]",
-    accept: '[data-popup-action="accept"]',
-    cancel: '[data-popup-action="cancel"]',
+    documents: ".terms-of-service-consent-cards",
+    accept: '[data-popup-action="submit"]',
 };
 
 export async function prepareShareConsentGuide(ctx, signal, i18n) {

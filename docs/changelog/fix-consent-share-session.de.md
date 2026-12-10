@@ -10,6 +10,10 @@ Terms of Service verlangt bei veröffentlichten Bedingungen die Zustimmung von G
 
 Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an. Die Gastführung ist optional. Auch bei einem Fehler bleiben die Einwilligungsaktionen verfügbar.
 
+## Einwilligung bei Freigaben
+
+Gäste und angemeldete Personen verwenden denselben Pflichtdialog mit Kontrollkästchen für die Dokumente. Gäste können die Freigabe nach dem Absenden öffnen.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

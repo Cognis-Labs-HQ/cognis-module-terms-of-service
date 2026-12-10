@@ -10,6 +10,10 @@ Terms of Service meminta tamu menyetujui dokumen terkini melalui alur pemuatan S
 
 Setelah server menerima persetujuan, modul menampilkan konfirmasi untuk akun dan tamu. Panduan tamu bersifat opsional. Tindakan persetujuan tetap tersedia jika panduan gagal dimulai.
 
+## Persetujuan pada Tautan Bersama
+
+Tamu dan pengguna yang masuk memakai dialog persetujuan wajib dan kotak centang dokumen yang sama. Tamu dapat membuka item bersama setelah mengirim persetujuan.
+
 ## Komit
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

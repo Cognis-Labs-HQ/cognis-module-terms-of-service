@@ -4,6 +4,7 @@ import test from "node:test";
 
 const source = readFileSync("ui/app.js", "utf8");
 const resources = readFileSync("ui/reuse/resources.js", "utf8");
+const consentDialog = readFileSync("ui/consent-dialog.js", "utf8");
 const enforcement = readFileSync("ui/consent-enforcement.js", "utf8");
 const registration = readFileSync("ui/registration-consent.js", "utf8");
 const legalStyles = readFileSync("ui/styles/legal.css", "utf8");
@@ -104,7 +105,7 @@ test("consent is enforced during registration and authenticated sessions", () =>
     assert.match(enforcement, /authenticate-session/);
     assert.match(enforcement, /enforce-setup-requirements/);
     assert.match(enforcement, /runFlow\("logout"/);
-    assert.match(enforcement, /mandatory: true/);
+    assert.match(consentDialog, /mandatory: true/);
     assert.match(enforcement, /\/api\/v1\/auth\/account-lifecycle/);
     assert.match(enforcement, /action: "delete"/);
     assert.match(
@@ -143,17 +144,20 @@ test("consent is enforced during registration and authenticated sessions", () =>
         /!localStorage\.getItem\("cognis_access_token"\)/,
     );
     assert.match(enforcement, /while \(!uiCtx\.signal\.aborted\)/);
-    assert.match(enforcement, /terms-of-service-consent-card/);
-    assert.match(enforcement, /\?view=changes/);
-    assert.match(enforcement, /class="choice-checkbox"/);
-    assert.match(enforcement, /loadReuseStylesheet\("choice-checkbox\.css"\)/);
-    assert.match(enforcement, /loadReuseStylesheet\("state-pill\.css"\)/);
+    assert.match(consentDialog, /terms-of-service-consent-card/);
+    assert.match(consentDialog, /\?view=changes/);
+    assert.match(consentDialog, /class="choice-checkbox"/);
+    assert.match(
+        consentDialog,
+        /loadReuseStylesheet\("choice-checkbox\.css"\)/,
+    );
+    assert.match(consentDialog, /loadReuseStylesheet\("state-pill\.css"\)/);
     assert.match(enforcement, /export async function mountProvider/);
-    assert.match(enforcement, /data-consent-document/);
-    assert.match(enforcement, /submitButton\.disabled/);
-    assert.match(enforcement, /checkbox\.addEventListener\("change"/);
-    assert.match(enforcement, /consentCheckboxes\.every/);
-    assert.match(enforcement, /acceptedVersions/);
+    assert.match(consentDialog, /data-consent-document/);
+    assert.match(consentDialog, /submitButton\.disabled/);
+    assert.match(consentDialog, /checkbox\.addEventListener\("change"/);
+    assert.match(consentDialog, /consentCheckboxes\.every/);
+    assert.match(enforcement, /openConsentDialog/);
     assert.match(enforcement, /capabilities\.get\("ui:showToast"\)/);
     assert.match(
         enforcement,
@@ -162,15 +166,15 @@ test("consent is enforced during registration and authenticated sessions", () =>
     assert.match(enforcement, /\{ variant: "error" \}/);
     assert.match(enforcement, /response\.status === 400/);
     assert.match(
-        enforcement,
+        consentDialog,
         /showToast\([\s\S]*select\.all\.error[\s\S]*return false/,
     );
     assert.match(enforcement, /status\.documents\.map/);
     assert.match(enforcement, /terms-of-service:consent-recorded/);
     assert.match(enforcement, /new CustomEvent/);
-    assert.match(enforcement, /terms-of-service-consent-read/);
-    assert.match(enforcement, /target="_blank" rel="noopener noreferrer"/);
-    assert.match(enforcement, /event\.stopPropagation\(\)/);
+    assert.match(consentDialog, /terms-of-service-consent-read/);
+    assert.match(consentDialog, /target="_blank" rel="noopener noreferrer"/);
+    assert.match(consentDialog, /event\.stopPropagation\(\)/);
     assert.match(
         enforcement,
         /if \(status\.accepted && !status\.required\) \{[\s\S]*?consent\.recorded[\s\S]*?variant: "success"[\s\S]*?return true;/,

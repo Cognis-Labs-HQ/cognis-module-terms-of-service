@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.26",
+    "version": "1.6.27",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -279,19 +279,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "a6ee9cea7161525d5ff112f3f2ba63c19c22173d937080e045f8699b4f77c7bd"
+            "sha256": "f18c2fb75f6aae99678b656bdc9c9dfb8ab05bd0c8447b58c7e1c5806abc6d99"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "7882a8924a9e0289d00310b61bfe4926929ae06b9d80a93a5b276ece8e129b3c"
+            "sha256": "92e2c1686d0bd2f42b9f863272bf62dbbbe137534ef9c6b4edb57909a6eca272"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "a6db5480877ef3ae4ed0e9b30d5d71c1ea65e80b61b5f077410508e5550848e5"
+            "sha256": "1ceba06e59f0ac95c3a1a9a2525877ca6ae645c833ad5221b608b535351efbfd"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "54239e9c52a3b560d9dbb6b8684ebe6c21db5831fea837c4276505120088752e"
+            "sha256": "53360d0d08c2b9dfeb8d36102ee52bbc0ff69e67e7aee07c3eafa1e6bd560f55"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -311,11 +311,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "0eab84fa66e4f052ad1ddf8a7f6244ad6d94333a842f079d7fe5d7c6b2bc07ed"
+            "sha256": "48f5254e98e040ed1a8569dd8324dee8af28757111a068218c0de53ba46ddb0d"
         },
         {
             "path": "package.json",
-            "sha256": "4ba9a6fe4c2b8b17d5517effb5ec84fab6c6da35618a1c406fc93a302ba5c337"
+            "sha256": "3fee90db58e289447b9cf606e97b15ede05d96f2c9b63f147c0d60e614dc5856"
         },
         {
             "path": "routes.json",
@@ -394,8 +394,12 @@
             "sha256": "2921a9f9af6d1cf0c046ba556d6343e0e0279e5a24b3f4d9c61dbc19217963c8"
         },
         {
+            "path": "ui/consent-dialog.js",
+            "sha256": "1ad31fa2eff8e872e70fb5d7fa96342c62eefd8e14d3b628865fde61a5aa6ad2"
+        },
+        {
             "path": "ui/consent-enforcement.js",
-            "sha256": "badeeb4459b8c97910dc5a0534c2b037b79c9c441a6a53c3f16debe776ce677b"
+            "sha256": "2a23049396eb2a2f6afabcb3a710e39c42372fc7f9d47f039b599262f7e0e3a5"
         },
         {
             "path": "ui/index.html",
@@ -403,19 +407,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "16f52b13522cf24e554040ba9824b942fd989a4b436c45a1c36fb45b873e692f"
+            "sha256": "bf907d12288e5413d9c4e6dcc0131dab7961eba4e7ec56c33293645ba3a52a54"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "7acae3596ef775ddd95184944bdfb09c705a8301322990e6dab9e783d1f6e726"
+            "sha256": "801eb43a3b127cc0ad845f79cb288cb882d7ad0ac1f15c48dfb91697a4e79f5a"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "23d036bbef07182ed7be6f59af1de81ca0aa7e105c67f56a576a49715f8480db"
+            "sha256": "233e208c6f80361e721fa467008e5db738e3df4c023e7025c8414ef7fbfbf1dd"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "c00fcb2e1230cb4bc6e8a7bbcc84599dc068209be7617f1d8667d50041e89455"
+            "sha256": "4f63468bde8b2ab874c043e48ab8abc708f0fd0040f11a3229028cfc25486991"
         },
         {
             "path": "ui/offline-consent.js",
@@ -431,7 +435,7 @@
         },
         {
             "path": "ui/share-consent.js",
-            "sha256": "a92e9cbe1007dc26b52d18a42990bd89c4b6144ca2aadea2bc3159f8deebd28d"
+            "sha256": "05d5dae6662c8f557519c3560bfaf629971671d093bf26728df9db71e4ccab54"
         },
         {
             "path": "ui/styles/legal.css",
@@ -455,7 +459,7 @@
         },
         {
             "path": "ui/tests/legal-ui.test.js",
-            "sha256": "1a9f7ff525c606ef3547f011e4c3c6525262a47283ffa1870470811db759c798"
+            "sha256": "f3ab6d2b0318ca8a7f874692e6280e715371914daf061896ef08fa7807617b04"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -483,7 +487,7 @@
         },
         {
             "path": "ui/tests/share-consent.test.js",
-            "sha256": "580b61b8ce78399e6d33284352df638ae47843ce6e478a400196f603a71495c1"
+            "sha256": "60b000642a8e57d461af14ed7b041244374865cb843bea58bf1f575fbd31651c"
         },
         {
             "path": "ui/tests/tutorials.test.js",
@@ -507,7 +511,7 @@
         },
         {
             "path": "ui/tutorials/share-consent.js",
-            "sha256": "95c6bbbb105a71aeb95e30780512f80b509a0ed2a45cecb4df4b8ab1f862236c"
+            "sha256": "c9dafe9ffcc2c80299b246ca2a2abe239fbfb8e6465e999bc62028bee4e0b8c3"
         }
     ],
     "documentation": {
