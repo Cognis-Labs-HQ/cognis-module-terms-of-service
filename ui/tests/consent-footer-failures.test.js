@@ -49,6 +49,7 @@ const capabilities = new Map([
         {
             loadStylesheet: async () => {},
             importModule: async () => ({
+                ensurePageStylesheet: async () => {},
                 apiFetch: async (_path, options) => {
                     consentRequests++;
                     if (consentResponseStatus !== 200)
@@ -99,7 +100,7 @@ const capabilities = new Map([
                     popups.push(options);
                     if (popupAction === "submit") {
                         assert.equal(
-                            options.onAction("submit", {
+                            await options.onAction("submit", {
                                 querySelectorAll: () => [{ checked: true }],
                             }),
                             true,

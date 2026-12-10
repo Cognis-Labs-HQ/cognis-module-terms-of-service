@@ -455,7 +455,7 @@
         },
         {
             "path": "ui/tests/consent-footer-failures.test.js",
-            "sha256": "cf46c470819f36d3c6b84f6436ffc045f5ad5c88cd7ba473bbe70cdb418dfd08"
+            "sha256": "bc6a54b5267ad7cd346f9652665aa21e642a23b62d4f07857cd8ee2a24373dca"
         },
         {
             "path": "ui/tests/legal-ui.test.js",
