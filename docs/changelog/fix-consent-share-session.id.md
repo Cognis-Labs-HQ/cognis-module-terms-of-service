@@ -21,3 +21,4 @@ Tamu dan pengguna yang masuk memakai dialog persetujuan wajib dan kotak centang 
 - [7f226d4](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/7f226d4e695044b31693416a9f004c0acd914086)
 - [e52063a](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/e52063a2cf5672da09294307b7e056b79fa74169)
 - [8de367c](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/8de367c34f02b23396879ee80dbf8dfa5ec467a0)
+- [9f7582f](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/9f7582f0d0eb9327ba00dc374e66fd5838b1013d)
