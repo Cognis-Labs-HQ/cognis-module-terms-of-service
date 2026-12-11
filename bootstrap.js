@@ -1,3 +1,4 @@
+import { registerShareConsent } from "./api/consent/share.js";
 import { registerOnboarding } from "./api/consent/onboarding.js";
 import { registerApi } from "./api/index.js";
 import { LegalDocumentStore } from "./api/store.js";
@@ -26,6 +27,7 @@ export function bootstrapModule(ctx) {
     registerUi(ctx);
     const { store, ready } = registerApi(ctx.router, ctx);
     registerOnboarding(ctx, onboarding, store, ready);
+    registerShareConsent(ctx, { store, ready });
     if (ctx.flow.exists("constructRegistrationUi")) {
         ctx.flow.extend(
             "constructRegistrationUi",

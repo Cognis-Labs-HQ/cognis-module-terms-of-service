@@ -34,6 +34,7 @@
     <string name="module.terms.of.service.category.legal">法務</string>
     <string name="module.terms.of.service.tag.legal">法務</string>
     <string name="module.terms.of.service.tag.administration">管理</string>
+    <string name="module.terms.of.service.consent.recorded">同意が記録されました。</string>
     <string name="module.terms.of.service.consent.title">同意が必要です</string>
     <string name="module.terms.of.service.consent.prompt">Cognis を引き続き利用するには、以下に同意する必要があります。</string>
     <string name="module.terms.of.service.consent.new">新規</string>

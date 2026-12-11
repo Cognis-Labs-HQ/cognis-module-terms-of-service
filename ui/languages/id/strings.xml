@@ -34,6 +34,7 @@
     <string name="module.terms.of.service.category.legal">Hukum</string>
     <string name="module.terms.of.service.tag.legal">Hukum</string>
     <string name="module.terms.of.service.tag.administration">Administrasi</string>
+    <string name="module.terms.of.service.consent.recorded">Persetujuan Anda telah dicatat.</string>
     <string name="module.terms.of.service.consent.title">Persetujuan Diperlukan</string>
     <string name="module.terms.of.service.consent.prompt">Anda harus menerima hal berikut untuk terus menggunakan Cognis.</string>
     <string name="module.terms.of.service.consent.new">Baru</string>

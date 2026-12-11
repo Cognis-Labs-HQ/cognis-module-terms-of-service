@@ -44,15 +44,19 @@ Editors track staged Markdown separately from published content. Save publishes,
 
 ### Consent and registration
 
-Signed-in enforcement checks each published document independently at authentication and during five-second foreground refreshes. The singleton consent dialog lists outstanding documents, disables submission until all required checkboxes are selected, and records the complete published version set. Decline uses host logout. Public legal pages do not open this dialog.
+Signed-in enforcement uses the verified account session from `session:isAuthenticated` and checks each published document independently at authentication and during five-second foreground refreshes. The singleton consent dialog lists outstanding documents, disables submission until all required checkboxes are selected, and records the complete published version set. Decline uses host logout. Public legal pages do not open this dialog. The module extends the `checkRequirements` stage of `share:loadContent` for guests whenever legal documents are published. The current document versions and share identity determine the revision. The module owns the localized prompt through `share:respondToContentRequirement` and validates the submitted revision on the server before the flow can load content.
 
-Registration contributes only `terms-of-service:consent:status` and `terms-of-service:consent:record` through the version-one `auth:onboarding` contract. Auth supplies the verified account and validates credential scope/lifetime. The module checks current authority around asynchronous work; its preparation flow validates input but cannot itself record acceptance. Publication and consent are not a cross-store transaction: a concurrent publication can immediately require another acceptance. A lost response does not establish whether a write committed.
+Create Account opens the shared consent dialog before the account is created. The dialog links to every published document and records only the versions reviewed and accepted. Registration contributes only `terms-of-service:consent:status` and `terms-of-service:consent:record` through the version-one `auth:onboarding` contract. Auth supplies the verified account and validates credential scope/lifetime. The module checks current authority around asynchronous work; its preparation flow validates input but cannot itself record acceptance. Publication and consent are not a cross-store transaction: a concurrent publication can immediately require another acceptance. A lost response does not establish whether a write committed.
 
 ### Offline access and lifecycle
 
 Server-confirmed consent snapshots are account-scoped. A known unaccepted version blocks offline content and queued replay; consent cannot be granted offline. Cache failures revoke offline permission without preventing online consent checks. Recovery reauthenticates and refreshes policy before replay. Temporary ordinary endpoint unavailability is logged and retried; missing-translation failures propagate rather than bypassing enforcement.
 
 Disable removes scoped hooks, footer contributions and polling. Account deprovisioning removes that account’s consent. User and administrator guides cover published reading, staged editing/preview and existing compliance data; no guide accepts or publishes on the user’s behalf.
+
+After the server accepts consent, the module shows a confirmation toast for both account and guest consent.
+
+Guests and signed-in users use the same required consent dialog and document checkboxes. Guests can open the share after submitting consent.
 
 ## Security
 

@@ -17,6 +17,7 @@ const footer = {
     },
 };
 capabilities.set("ui:footerLinks", footer);
+capabilities.set("session:isAuthenticated", () => true);
 capabilities.set("ui:reuse", {
     loadStylesheet: async () => {},
     importModule: async () => ({

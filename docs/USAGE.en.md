@@ -14,6 +14,12 @@ Public legal text can be read without signing in. Consent belongs to the signed-
 2. When Cognis asks for renewed consent, open each required document. Returning users can inspect the comparison with their previously accepted version when that version is available.
 3. Select every required checkbox and submit acceptance while online. Declining signs out; closing a guide or reading a document does not record acceptance.
 
+**Review legal documents during sign-up**
+
+1. Fill in the registration form and choose Create Account. If legal documents are published, Cognis opens the consent dialog before creating the account.
+2. Open each document link, read the current version, and select its checkbox if you agree. The continue action becomes available once every box is selected.
+3. Choose Submit to resume registration, or Cancel to return to the form without creating an account.
+
 **Draft, preview and publish as an administrator**
 
 1. Open the Legal section in Administration. Choose Add for an unpublished document, or edit its existing Markdown.

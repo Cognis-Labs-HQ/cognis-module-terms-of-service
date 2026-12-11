@@ -27,6 +27,11 @@ export function registerUi(ctx) {
         providesCapabilities: ["terms-of-service:refreshFooterLinks"],
         offlineAccessGuard: "terms-of-service",
     });
+    ctx.registerCapabilityProvider({
+        scriptUrl: "/static/modules/terms-of-service/share-consent.js",
+        providesCapabilities: [],
+        public: true,
+    });
     ctx.registerNavbarPlugin({
         scriptUrl: "/static/modules/terms-of-service/consent-enforcement.js",
         stylesheets: ["/static/modules/terms-of-service/styles/legal.css"],

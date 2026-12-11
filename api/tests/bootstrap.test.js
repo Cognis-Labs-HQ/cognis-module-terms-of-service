@@ -1,9 +1,9 @@
-import { withActionFlows } from "./reuse/flow-runtime.js";
+import { createFlowRuntime, withActionFlows } from "./reuse/flow-runtime.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { bootstrapModule, uninstallModule } from "../../bootstrap.js";
 
-function context(registrations) {
+function context(registrations, published = {}) {
     const database = {
         async ensureTable() {},
         async executeCommand() {
@@ -37,8 +37,8 @@ function context(registrations) {
                 return {
                     createStore: () => ({
                         async ensureSchema() {},
-                        async getLatest() {
-                            return null;
+                        async getLatest(slug) {
+                            return published[slug] ?? null;
                         },
                         async publish() {},
                         async deleteAll() {},
@@ -206,4 +206,59 @@ test("missing onboarding host rejects bootstrap before publishing routes", () =>
         name === "auth:onboarding" ? undefined : getCapability(name);
     assert.throws(() => bootstrapModule(ctx), /auth:onboarding/);
     assert.deepEqual(registrations.api, []);
+});
+
+test("the Terms module gates guest share loading on the current published versions", async () => {
+    const documents = {};
+    const registrations = {
+        admin: [],
+        api: [],
+        authFooterPlugins: [],
+        pages: [],
+        plugins: [],
+    };
+    const host = context(registrations, documents);
+    const runtime = createFlowRuntime();
+    const flowId = "share:loadContent";
+    const id = "terms-of-service:shareConsent";
+    runtime.registerFlow({ id: flowId, stages: ["checkRequirements", "load"] });
+    bootstrapModule({ ...host, ...runtime });
+    assert.ok(
+        registrations.capabilityProviders.some(
+            (provider) =>
+                provider.public &&
+                provider.scriptUrl.endsWith("/share-consent.js"),
+        ),
+    );
+    const check = async (input) =>
+        (await runtime.flow.run(flowId, input)).stageResults
+            .checkRequirements[0];
+    const guest = { viewer: "guest", shareId: "share-one" };
+    assert.deepEqual(await check(guest), { status: "allowed" });
+    documents["terms-of-service"] = {
+        slug: "terms-of-service",
+        version: "published-terms",
+    };
+    const pending = await check(guest);
+    assert.equal(pending.status, "required");
+    assert.equal(pending.requirement.id, id);
+    const { revision, documents: published } = pending.requirement.challenge;
+    assert.deepEqual(published, [
+        {
+            path: "/terms-of-service",
+            version: "published-terms",
+            titleKey: "module.terms.of.service.document.terms",
+        },
+    ]);
+    const accepted = { ...guest, responses: { [id]: revision } };
+    assert.deepEqual(await check(accepted), { status: "allowed" });
+    assert.equal(
+        (await check({ ...accepted, shareId: "share-two" })).status,
+        "required",
+    );
+    documents["terms-of-service"].version = "updated-terms";
+    const updated = await check(accepted);
+    assert.equal(updated.status, "required");
+    assert.notEqual(updated.requirement.challenge.revision, revision);
+    assert.deepEqual(await check({ viewer: "account" }), { status: "allowed" });
 });

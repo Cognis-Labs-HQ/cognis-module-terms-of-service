@@ -17,6 +17,8 @@ const links = new Map();
 const popups = [];
 const flows = [];
 let required = false;
+let accountSession = true;
+let consentResponseStatus = 200;
 let documentMarkdown = "";
 let footerFailure = false;
 let translationLoads = 0;
@@ -26,6 +28,7 @@ let consentFailure = false;
 let consentRequests = 0;
 const capabilities = new Map([
     ["ui:log", (...args) => logs.push(args)],
+    ["session:isAuthenticated", () => accountSession],
     [
         "ui:footerLinks",
         {
@@ -46,8 +49,13 @@ const capabilities = new Map([
         {
             loadStylesheet: async () => {},
             importModule: async () => ({
+                ensurePageStylesheet: async () => {},
                 apiFetch: async (_path, options) => {
                     consentRequests++;
+                    if (consentResponseStatus !== 200)
+                        return new Response(null, {
+                            status: consentResponseStatus,
+                        });
                     if (consentFailure)
                         throw new Error("consent_service_unavailable");
                     if (options?.method === "POST") {
@@ -92,7 +100,7 @@ const capabilities = new Map([
                     popups.push(options);
                     if (popupAction === "submit") {
                         assert.equal(
-                            options.onAction("submit", {
+                            await options.onAction("submit", {
                                 querySelectorAll: () => [{ checked: true }],
                             }),
                             true,
@@ -427,5 +435,70 @@ test("cache limits and storage failures cannot suppress mandatory online consent
             controller.abort();
             dispose?.();
         }
+    }
+});
+
+test("a share guest skips account consent while a signed-in viewer on the same route must satisfy it", async () => {
+    const controller = new AbortController();
+    const previousPath = location.pathname;
+    const requestCount = consentRequests;
+    const promptCount = popups.length;
+    const hooks = new Map();
+    let dispose;
+    try {
+        location.pathname = "/share/shr_fixture";
+        accountSession = false;
+        consentResponseStatus = 403;
+        dispose = await mountProvider({
+            signal: controller.signal,
+            capabilities: {
+                get: (id) => capabilities.get(id),
+                contribute: (id, value) => capabilities.set(id, value),
+            },
+            extendFlow(flow, stage, _descriptor, handler) {
+                hooks.set(`${flow}:${stage}`, handler);
+            },
+            runFlow: async (...args) => flows.push(args),
+        });
+        const enforce = hooks.get(
+            "authenticate-session:enforce-setup-requirements",
+        );
+        const stageResults = {
+            "validate-stored-token": [{ valid: true }],
+            "apply-alternate-auth": [
+                { authenticated: true, isGuestSession: true },
+            ],
+        };
+        assert.deepEqual(await enforce({ stageResults }), {
+            requiresSetup: false,
+        });
+        await capabilities.get("terms-of-service:refreshFooterLinks")();
+        assert.equal(consentRequests, requestCount);
+        assert.equal(popups.length, promptCount);
+
+        accountSession = true;
+        stageResults["apply-alternate-auth"] = [
+            { authenticated: true, isGuestSession: false },
+        ];
+        await assert.rejects(
+            enforce({ stageResults }),
+            /consent_status_unavailable/,
+        );
+        consentResponseStatus = 200;
+        required = true;
+        popupAction = "decline";
+        assert.deepEqual(await enforce({ stageResults }), {
+            requiresSetup: true,
+            redirectTo: "/login",
+        });
+        assert.equal(popups.length, promptCount + 1);
+        assert.equal(popups.at(-1).mandatory, true);
+    } finally {
+        controller.abort();
+        dispose?.();
+        location.pathname = previousPath;
+        accountSession = true;
+        consentResponseStatus = 200;
+        required = false;
     }
 });

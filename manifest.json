@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.23",
+    "version": "1.6.30",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -138,6 +138,10 @@
             "sha256": "2fe73836fc2934add9b7333de3963d02847e089373118f78a6a9fb5dc2db57ff"
         },
         {
+            "path": "api/consent/share.js",
+            "sha256": "65d586f92a1855c2b212150442c6ae9710fdb8ab046a316fcd929e2812b57d2e"
+        },
+        {
             "path": "api/consent/validation.js",
             "sha256": "46224d7f5e34201b02dec6a4988daae7cee6aa6875589e1a73bb45c6d480ec5c"
         },
@@ -171,7 +175,7 @@
         },
         {
             "path": "api/tests/bootstrap.test.js",
-            "sha256": "30e3f9196f4f75699acebfb51c141a2f88b5fd5a36797cbd4bc5990e622e0d0d"
+            "sha256": "79681643dcd609658d76f379beff1dcec023975fe16a50830c0320de7bce8187"
         },
         {
             "path": "api/tests/consent-errors.test.js",
@@ -235,7 +239,7 @@
         },
         {
             "path": "api/ui.js",
-            "sha256": "590450a4d2959c629aeaa4e801a8eebfa65f928d66935a599ff352a696cd65d7"
+            "sha256": "a66750dfa9758a1dc6aa44e5c6c9d78f23c819a77f44ea9d2c41556d3fb200bb"
         },
         {
             "path": "assets/banner.png",
@@ -247,7 +251,7 @@
         },
         {
             "path": "bootstrap.js",
-            "sha256": "a840f8f5a951b56a8b8892825e573834f613f559ffe8ffee2d3e53e54065a8f4"
+            "sha256": "a39541e19639959e6e16f3b5afe287c1d2441daf4716fc1641ceeea53c260956"
         },
         {
             "path": "cli/index.js",
@@ -275,43 +279,43 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "ab92e7826322d35d0051e39258e33d8ac4d490fbd69930881ee5cea458ac0824"
+            "sha256": "530faa56fdf19308acffec7b7afcaeb52c4523babd33ded1aee62297e34dec61"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "208579cd0c448766e072e0f6f42715e798b78e4a3429ad9072bc586fafe0b7dc"
+            "sha256": "22fd4a12594df8faf04a0b1a4837014f104d76568fcdca96b7b1c89d1c0c37e2"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "26e64d77e909ff41b29b758a1367d280d3c257a12f946dfab31f82fd7dad2246"
+            "sha256": "bf3cbf5f3a4659a5fff025858811c9ccc87200723a0c6c614025a4de68570862"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "e7ba271c22854cbd5ac349d78a9176caecfdeca25558e6e5da6e4b8c35f356ac"
+            "sha256": "133efd763cd69d6c09e1a139d4e328ee427bd931ce02bc0f6b2c1b69f17febde"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "604016949818d290ce8a7c0428ee7996720dd5657d87497d71ace3d1ca376101"
+            "sha256": "5f4db1cd75dd6167f95f79b76e09e775d354355dc7c13170e9bd37c223fedb4d"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "a94a9c7a3a84ef1319447803856daa42208ede7198397ffa0e5269a1e1eaf8bd"
+            "sha256": "ca7b3aa81655a7f286a14cfbaa3417f86f3a9fcb909d586452fc3ad63a29f6d1"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "98872cb5ecc94c5ad4341ce832ceccd862a7c6680e2eeda5ea74748ca2806d96"
+            "sha256": "7d6afe435128811f52c8b14afec3e1bb8d02ffc93f6b327d7ffae4f063632e10"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "ddaf0f89dcaef2c9fb79f33947e98f5ce6a06b6963815c6b7051ee94f5c86b27"
+            "sha256": "49383c6a6d49490f843592f31adbdd21508507397e5405fb9900cc43b142610c"
         },
         {
             "path": "package-lock.json",
-            "sha256": "9b0ad2541e5eac864b3516beee6abe2057494f7c9c69d7b719e57d2b2c0af445"
+            "sha256": "978546a6fa8de20dbb141af975de9295f8268ea35d47abd5fffe476c25d71b46"
         },
         {
             "path": "package.json",
-            "sha256": "ab7fa76f2c8591cf43a567931bcacafea4ceedac406fa99ebc5c87086fbf5282"
+            "sha256": "dd698aa2330b9e1c000b5e1ca8021ed559bb18b09db41d92d25f3b4a88a972b8"
         },
         {
             "path": "routes.json",
@@ -390,8 +394,12 @@
             "sha256": "2921a9f9af6d1cf0c046ba556d6343e0e0279e5a24b3f4d9c61dbc19217963c8"
         },
         {
+            "path": "ui/consent-dialog.js",
+            "sha256": "37898a240cf07c53df61ef90305807da451eed261f1be072dbd1e31e4cbc8755"
+        },
+        {
             "path": "ui/consent-enforcement.js",
-            "sha256": "c2569863eb838ed2f3f938a1f1530b048b3113e9d94ea322a510eed7a441b655"
+            "sha256": "2a23049396eb2a2f6afabcb3a710e39c42372fc7f9d47f039b599262f7e0e3a5"
         },
         {
             "path": "ui/index.html",
@@ -399,19 +407,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "7e681abf9075f0780eb8a2006fc943966eec005c5f1d33bdfbb8886600c5f472"
+            "sha256": "628774ee155fa35fc0cda7cf99b7fdb87e1475682489c80d686838fe15155ce6"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "72a6fff0914b40f627e82b74a7e008ca7f19d8a4733d7ebc01fa1825f3aa1530"
+            "sha256": "293c80269d10478391b2cd75abe1e392afcb154e82fac9a2419f17b24e896221"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "2825c48d2dcf7ebd12f8823681192232ced008c1b882551deef331d8cf667bc1"
+            "sha256": "55bccd5a142476a967bd4876a2800cca37e4b57e1d75308be43f71ac80e83744"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "32aaa0cfd1a814a1cde1725cf24e47ce9db7c13db6628c7615cb0c95372dfbbc"
+            "sha256": "9788c37912962b0f09869a149abd71854af56e33de49d2d8d9b9e3d2338bebf3"
         },
         {
             "path": "ui/offline-consent.js",
@@ -419,11 +427,15 @@
         },
         {
             "path": "ui/registration-consent.js",
-            "sha256": "7d5607403cd07428ec64878c63bd10d754195a97461380c3df0f0ad3bedcefe8"
+            "sha256": "bd02d23200b4bbe9e23eaebceb180770899c7cee2753c78cde45b88aa97e3d46"
         },
         {
             "path": "ui/reuse/resources.js",
             "sha256": "7bfd7951680c4c2cb1aaab074c308bc2f0decb1d4af234170702615b458e211c"
+        },
+        {
+            "path": "ui/share-consent.js",
+            "sha256": "a83d8cb702eec17cb8c0e61a8497ce93cb5b8f95ab3365cf6264f116cb43f788"
         },
         {
             "path": "ui/styles/legal.css",
@@ -443,11 +455,11 @@
         },
         {
             "path": "ui/tests/consent-footer-failures.test.js",
-            "sha256": "25bac11df6f113815ddf405162c3073e2ec26d5611138cb19884881d086139c4"
+            "sha256": "bc6a54b5267ad7cd346f9652665aa21e642a23b62d4f07857cd8ee2a24373dca"
         },
         {
             "path": "ui/tests/legal-ui.test.js",
-            "sha256": "35bb149620b6b1e716fbc030c48a34e5e46749b1169f6106969ad2c3d35881bf"
+            "sha256": "573ca2d86f7b5a71a8becd833cc481151741cbc9dcf7ff0ee6909408783eb135"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -459,7 +471,7 @@
         },
         {
             "path": "ui/tests/provider-lifecycle.test.js",
-            "sha256": "81299a095b497cd5924032f89239f6dd9e253d6bb4e784313541dc64101b3814"
+            "sha256": "ecf8523b1e524cd5cf2daece98f343d3d28edbe5cb0498e7500c4edf7be3f45c"
         },
         {
             "path": "ui/tests/public-page-lifecycle.test.js",
@@ -467,11 +479,15 @@
         },
         {
             "path": "ui/tests/registration-consent.test.js",
-            "sha256": "e4bb4c2d7f46cac2cea2b5fac9055edcdbd3eb646c969a952bc6552044c90d5c"
+            "sha256": "721663c9cd3627de002e107dc69a401ba804763b22d5775c77debafbdcdf7712"
         },
         {
             "path": "ui/tests/reuse/offline-context.js",
             "sha256": "44aa386baffaf5c7dae5a3222e8d8bec0237b5355072b336d3ed231ab864a632"
+        },
+        {
+            "path": "ui/tests/share-consent.test.js",
+            "sha256": "e3ff282269dd477158087267d0fd1fb9768908538a2a4d0e6fd352a0096b28e5"
         },
         {
             "path": "ui/tests/tutorials.test.js",

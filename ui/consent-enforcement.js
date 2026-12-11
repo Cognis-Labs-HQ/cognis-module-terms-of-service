@@ -1,5 +1,6 @@
 import { createOfflineConsent } from "./offline-consent.js";
-import { importReuseModule, loadReuseStylesheet } from "./reuse/resources.js";
+import { openConsentDialog } from "./consent-dialog.js";
+import { importReuseModule } from "./reuse/resources.js";
 
 const [{ apiFetch }, { createI18n }, { openPopup }, { escapeHtml }] =
     await Promise.all([
@@ -12,17 +13,16 @@ const [{ apiFetch }, { createI18n }, { openPopup }, { escapeHtml }] =
 export async function mountProvider(uiCtx) {
     const policy = uiCtx.capabilities.get("offline:accessPolicy");
     const connectivity = uiCtx.capabilities.get("offline:state");
+    const hasAccountSession = uiCtx.capabilities.get("session:isAuthenticated");
     if (!policy || !connectivity)
         throw new Error("offline_contract_unavailable");
+    if (typeof hasAccountSession !== "function")
+        throw new Error("account_session_contract_unavailable");
     const offlineConsent = createOfflineConsent({
         policy,
         log: uiCtx.capabilities.get("ui:log"),
     });
     offlineConsent.restore();
-    await Promise.all([
-        loadReuseStylesheet("choice-checkbox.css"),
-        loadReuseStylesheet("state-pill.css"),
-    ]);
 
     const API_PATH = "/api/v1/modules/terms-of-service/consent";
     const LOGIN_PATH = "/login";
@@ -117,6 +117,7 @@ export async function mountProvider(uiCtx) {
     }
 
     async function consentStatus() {
+        if (!hasAccountSession()) return null;
         if (connectivity.isOffline()) {
             if (!offlineConsent.allowed())
                 throw new Error("offline_access_denied");
@@ -126,6 +127,7 @@ export async function mountProvider(uiCtx) {
             suppressAccessDeniedEvent: true,
             signal: uiCtx.signal,
         });
+        if (!hasAccountSession()) return null;
         if (response.status === 404) {
             policy.update("terms-of-service", {
                 allowed: false,
@@ -143,7 +145,8 @@ export async function mountProvider(uiCtx) {
             return null;
         }
         if (!response.ok) throw new Error("consent_status_unavailable");
-        return offlineConsent.record((await response.json()).data);
+        const status = (await response.json()).data;
+        return hasAccountSession() ? offlineConsent.record(status) : null;
     }
 
     async function refreshFooterLinks({ forceRender = false } = {}) {
@@ -234,115 +237,12 @@ export async function mountProvider(uiCtx) {
             const pendingDocuments = status.documents.filter(
                 (document) => !document.accepted,
             );
-            let acceptedVersions;
-            const action = await openPopup({
-                title: i18n.t("module.terms.of.service.consent.title"),
-                body: `<p>${escapeHtml(i18n.t("module.terms.of.service.consent.prompt"))}</p>
-                <div class="terms-of-service-consent-cards">${pendingDocuments
-                    .map(
-                        (
-                            document,
-                        ) => `<label class="terms-of-service-consent-card">
-                            <input class="choice-checkbox" type="checkbox" data-consent-document="${escapeHtml(document.slug)}">
-                            <div class="terms-of-service-consent-content">
-                                <div class="terms-of-service-consent-title"><strong>${escapeHtml(i18n.t(`module.terms.of.service.document.${document.slug === "terms-of-service" ? "terms" : document.slug === "privacy-policy" ? "privacy" : "eula"}`))}</strong>
-                                <span class="state-pill pill-active">${escapeHtml(i18n.t(`module.terms.of.service.consent.${document.state}`))}</span></div>
-                                <div class="terms-of-service-consent-read">${escapeHtml(i18n.t("module.terms.of.service.consent.read.latest"))} <a href="${escapeHtml(`${document.path}${document.consentedVersion ? "?view=changes" : ""}`)}" target="_blank" rel="noopener noreferrer">${escapeHtml(i18n.t("module.terms.of.service.consent.here"))}</a></div>
-                            </div>
-                        </label>`,
-                    )
-                    .join("")}</div>`,
-                variant: "warning",
-                mandatory: true,
-                onOpen(overlay, dismiss) {
-                    uiCtx.signal.addEventListener("abort", dismiss, {
-                        once: true,
-                    });
-                    const consentCheckboxes = Array.from(
-                        overlay.querySelectorAll("[data-consent-document]"),
-                    );
-                    const submitButton = overlay.querySelector(
-                        '[data-popup-action="submit"]',
-                    );
-                    const updateSubmitState = () => {
-                        if (submitButton) {
-                            submitButton.disabled = !consentCheckboxes.every(
-                                (checkbox) => checkbox.checked,
-                            );
-                        }
-                    };
-                    consentCheckboxes.forEach((checkbox) => {
-                        checkbox.addEventListener("change", updateSubmitState);
-                    });
-                    updateSubmitState();
-                    overlay
-                        .querySelectorAll(
-                            '.terms-of-service-consent-read a[target="_blank"]',
-                        )
-                        .forEach((link) => {
-                            link.addEventListener("click", (event) => {
-                                event.stopPropagation();
-                            });
-                        });
-                    overlay
-                        .querySelector('[data-popup-action="decline"]')
-                        ?.setAttribute(
-                            "title",
-                            i18n.t(
-                                "module.terms.of.service.consent.decline.hint",
-                            ),
-                        );
-                },
-                onAction(actionId, overlay) {
-                    if (actionId !== "submit") return true;
-                    const checked = Array.from(
-                        overlay.querySelectorAll("[data-consent-document]"),
-                    ).filter((checkbox) => checkbox.checked);
-                    if (checked.length !== pendingDocuments.length) {
-                        const showToast =
-                            uiCtx.capabilities.get("ui:showToast");
-                        if (typeof showToast !== "function") {
-                            throw new Error(
-                                "Required UI capability unavailable: ui:showToast",
-                            );
-                        }
-                        showToast(
-                            i18n.t(
-                                "module.terms.of.service.consent.select.all.error",
-                            ),
-                            { variant: "error" },
-                        );
-                        return false;
-                    }
-                    acceptedVersions = Object.fromEntries(
-                        status.documents.map((document) => [
-                            document.slug,
-                            document.version,
-                        ]),
-                    );
-                    return true;
-                },
-                actions: [
-                    {
-                        id: "delete",
-                        label: i18n.t(
-                            "module.terms.of.service.consent.delete.account",
-                        ),
-                        variant: "cancel",
-                    },
-                    {
-                        id: "decline",
-                        label: i18n.t(
-                            "module.terms.of.service.consent.decline",
-                        ),
-                        variant: "cancel",
-                    },
-                    {
-                        id: "submit",
-                        label: i18n.t("module.terms.of.service.consent.submit"),
-                        variant: "confirm",
-                    },
-                ],
+            const action = await openConsentDialog({
+                ctx: uiCtx,
+                i18n,
+                pendingDocuments,
+                signal: uiCtx.signal,
+                accountActions: true,
             });
             if (action === "submit") {
                 const response = await apiFetch(API_PATH, {
@@ -350,7 +250,12 @@ export async function mountProvider(uiCtx) {
                     headers: { "content-type": "application/json" },
                     body: JSON.stringify({
                         accepted: true,
-                        versions: acceptedVersions,
+                        versions: Object.fromEntries(
+                            status.documents.map(({ slug, version }) => [
+                                slug,
+                                version,
+                            ]),
+                        ),
                     }),
                 });
                 if (response.ok) {
@@ -360,7 +265,13 @@ export async function mountProvider(uiCtx) {
                     window.dispatchEvent(
                         new CustomEvent("terms-of-service:consent-recorded"),
                     );
-                    if (status.accepted && !status.required) return true;
+                    if (status.accepted && !status.required) {
+                        uiCtx.capabilities.get("ui:showToast")?.(
+                            i18n.t("module.terms.of.service.consent.recorded"),
+                            { variant: "success" },
+                        );
+                        return true;
+                    }
                 } else {
                     if (response.status === 400) {
                         const showToast =
@@ -408,7 +319,10 @@ export async function mountProvider(uiCtx) {
             stageCtx,
             "apply-alternate-auth",
         );
-        if (!storedSession?.valid && !alternateSession?.authenticated) {
+        if (
+            alternateSession?.isGuestSession === true ||
+            (!storedSession?.valid && !alternateSession?.authenticated)
+        ) {
             return { requiresSetup: false };
         }
         return enforceAuthenticatedConsentOnce();
@@ -455,7 +369,7 @@ export async function mountProvider(uiCtx) {
                 if (
                     document.visibilityState === "visible" &&
                     !PUBLIC_PATHS.has(location.pathname) &&
-                    localStorage.getItem("cognis_access_token")
+                    hasAccountSession()
                 ) {
                     await enforceAuthenticatedConsentOnce();
                     consentRefreshDelayMs = CONSENT_REFRESH_INTERVAL_MS;

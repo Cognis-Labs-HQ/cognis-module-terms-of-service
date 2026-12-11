@@ -44,15 +44,19 @@ Editoren trennen gestuftes Markdown vom veröffentlichten Text. Speichern veröf
 
 ### Zustimmung und Registrierung
 
-Bei Authentifizierung und fünfsekündiger Vordergrundaktualisierung wird jedes veröffentlichte Dokument unabhängig geprüft. Ein einzelner Pflichtdialog zeigt ausstehende Dokumente, erlaubt Absenden erst nach allen Kontrollkästchen und erfasst den vollständigen Versionssatz. Ablehnen verwendet Host-Logout. Öffentliche Rechtsseiten öffnen den Dialog nicht.
+Für die über `session:isAuthenticated` verifizierte Kontositzung wird bei der Authentifizierung und alle fünf Sekunden im Vordergrund jedes veröffentlichte Dokument unabhängig geprüft. Ein einzelner Pflichtdialog zeigt ausstehende Dokumente, erlaubt Absenden erst nach allen Kontrollkästchen und erfasst den vollständigen Versionssatz. Ablehnen verwendet Host-Logout. Öffentliche Rechtsseiten öffnen den Dialog nicht. Sind Rechtsdokumente veröffentlicht, prüft das Modul die Einwilligung von Gästen in `checkRequirements` des Ablaufs `share:loadContent`. Die Dokumentversionen und die Freigabe bestimmen die Revision. Das Modul steuert den lokalisierten Dialog über `share:respondToContentRequirement` und prüft die übermittelte Revision vor dem Zugriff serverseitig.
 
-Die Registrierung trägt nur `terms-of-service:consent:status` und `terms-of-service:consent:record` über `auth:onboarding` Version eins bei. Auth liefert die verifizierte Identität und prüft Berechtigungsumfang/Lebensdauer. Das Modul prüft Autorität um asynchrone Arbeit; der Vorbereitungsablauf validiert nur und schreibt keine Zustimmung. Veröffentlichung und Zustimmung sind keine speicherübergreifende Transaktion: Eine gleichzeitige Veröffentlichung kann sofort neue Zustimmung verlangen. Eine verlorene Antwort beweist keinen Schreibabschluss.
+„Konto erstellen“ öffnet vor der Kontoerstellung den gemeinsamen Einwilligungsdialog. Er verlinkt jedes veröffentlichte Dokument und speichert nur die geprüften und akzeptierten Versionen. Die Registrierung trägt nur `terms-of-service:consent:status` und `terms-of-service:consent:record` über `auth:onboarding` Version eins bei. Auth liefert die verifizierte Identität und prüft Berechtigungsumfang/Lebensdauer. Das Modul prüft Autorität um asynchrone Arbeit; der Vorbereitungsablauf validiert nur und schreibt keine Zustimmung. Veröffentlichung und Zustimmung sind keine speicherübergreifende Transaktion: Eine gleichzeitige Veröffentlichung kann sofort neue Zustimmung verlangen. Eine verlorene Antwort beweist keinen Schreibabschluss.
 
 ### Offline-Zugriff und Lebenszyklus
 
 Serverbestätigte Zustimmungsschnappschüsse sind kontogebunden. Eine bekannte unakzeptierte Version blockiert Offline-Inhalte und Warteschlangenwiedergabe; offline ist keine Zustimmung möglich. Cachefehler entziehen Offline-Berechtigung, ohne Online-Prüfungen zu verhindern. Wiederherstellung authentifiziert und aktualisiert Richtlinien vor Wiedergabe. Gewöhnliche vorübergehende Endpunktfehler werden protokolliert und erneut geprüft; Übersetzungsfehler umgehen die Durchsetzung nicht.
 
 Deaktivierung entfernt Hooks, Fußzeilen und Abfragen. Kontolöschung entfernt dessen Zustimmung. Nutzer- und Administratorführer behandeln Lesen, gestuftes Bearbeiten/Vorschau und bestehende Berichte, ohne stellvertretend zu akzeptieren oder zu veröffentlichen.
+
+Nach Bestätigung durch den Server zeigt das Modul Gästen und angemeldeten Benutzern eine Bestätigung an.
+
+Gäste und angemeldete Personen verwenden denselben Pflichtdialog mit Kontrollkästchen für die Dokumente. Gäste können die Freigabe nach dem Absenden öffnen.
 
 ## Sicherheit
 
