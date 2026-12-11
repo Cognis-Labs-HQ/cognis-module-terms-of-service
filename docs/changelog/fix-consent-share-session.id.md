@@ -36,3 +36,4 @@ Panduan penggunaan menjelaskan cara membaca dokumen terbit, mengirim persetujuan
 - [9f7582f](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/9f7582f0d0eb9327ba00dc374e66fd5838b1013d)
 - [38435c8](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/38435c80605656b64f6e593797b29bdb42e4055a)
 - [111dcb3](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/111dcb330fbd93046665b4a5fd9a3c006093a26f)
+- [af0011b](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/af0011b35f2f488978e1e4a03abaceb9f282d533)
