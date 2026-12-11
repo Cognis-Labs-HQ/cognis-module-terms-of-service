@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.29",
+    "version": "1.6.30",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -295,27 +295,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "604016949818d290ce8a7c0428ee7996720dd5657d87497d71ace3d1ca376101"
+            "sha256": "5f4db1cd75dd6167f95f79b76e09e775d354355dc7c13170e9bd37c223fedb4d"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "a94a9c7a3a84ef1319447803856daa42208ede7198397ffa0e5269a1e1eaf8bd"
+            "sha256": "ca7b3aa81655a7f286a14cfbaa3417f86f3a9fcb909d586452fc3ad63a29f6d1"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "98872cb5ecc94c5ad4341ce832ceccd862a7c6680e2eeda5ea74748ca2806d96"
+            "sha256": "7d6afe435128811f52c8b14afec3e1bb8d02ffc93f6b327d7ffae4f063632e10"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "ddaf0f89dcaef2c9fb79f33947e98f5ce6a06b6963815c6b7051ee94f5c86b27"
+            "sha256": "49383c6a6d49490f843592f31adbdd21508507397e5405fb9900cc43b142610c"
         },
         {
             "path": "package-lock.json",
-            "sha256": "37822c9736a953ce1ad35f6134bf43df6790eb706a0d668989f6ff76ab4cce76"
+            "sha256": "978546a6fa8de20dbb141af975de9295f8268ea35d47abd5fffe476c25d71b46"
         },
         {
             "path": "package.json",
-            "sha256": "5ba1e170385992b43c7a0392f037a53676b0cf08897b58cdda28f054760df8b4"
+            "sha256": "dd698aa2330b9e1c000b5e1ca8021ed559bb18b09db41d92d25f3b4a88a972b8"
         },
         {
             "path": "routes.json",
@@ -479,7 +479,7 @@
         },
         {
             "path": "ui/tests/registration-consent.test.js",
-            "sha256": "21dd358c670bd43b6a0e5b8a756c36c0ceb1e50585d7f1b88acd8549a841b222"
+            "sha256": "721663c9cd3627de002e107dc69a401ba804763b22d5775c77debafbdcdf7712"
         },
         {
             "path": "ui/tests/reuse/offline-context.js",
@@ -487,7 +487,7 @@
         },
         {
             "path": "ui/tests/share-consent.test.js",
-            "sha256": "e5e9163297becccdb5591d4e7d16c7d661659907c2dd795ccc0e5403e748124e"
+            "sha256": "e3ff282269dd477158087267d0fd1fb9768908538a2a4d0e6fd352a0096b28e5"
         },
         {
             "path": "ui/tests/tutorials.test.js",

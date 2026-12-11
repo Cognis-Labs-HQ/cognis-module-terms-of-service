@@ -22,6 +22,10 @@ Terms of Service は共有コンテンツの読み込みフローを通じて、
 
 同意ダイアログには公開文書と同意の操作を直接表示します。
 
+## 登録時の同意手順を説明
+
+使用ガイドでは、公開文書を読む方法、同意を送信する方法、登録フォームに戻る方法を説明します。
+
 ## コミット
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

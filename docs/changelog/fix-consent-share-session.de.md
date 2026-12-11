@@ -22,6 +22,10 @@ Gäste und angemeldete Personen verwenden denselben Pflichtdialog mit Kontrollk�
 
 Der Einwilligungsdialog zeigt die veröffentlichten Dokumente und die Bedienelemente zur Einwilligung direkt an.
 
+## Zustimmung bei der Registrierung erklären
+
+Die Anleitung erklärt, wie Sie veröffentlichte Dokumente lesen, Ihre Zustimmung absenden oder zum Registrierungsformular zurückkehren.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

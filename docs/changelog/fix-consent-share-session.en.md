@@ -22,6 +22,10 @@ Create Account opens the shared consent dialog before the account is created. Th
 
 The consent popup presents the published documents and consent controls directly.
 
+## Explain registration consent
+
+The usage guide explains how to read the published documents, submit acceptance, or return to the registration form.
+
 ## Commits
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

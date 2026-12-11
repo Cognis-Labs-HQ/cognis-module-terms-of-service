@@ -14,6 +14,12 @@ Lesen Sie veröffentlichte Rechtstexte und stimmen Sie deren aktuellen Fassungen
 2. Bei einer erneuten Zustimmungsanfrage alle erforderlichen Dokumente öffnen. Wiederkehrende Nutzer können den Vergleich zur früher akzeptierten Fassung lesen, sofern sie verfügbar ist.
 3. Alle erforderlichen Kontrollkästchen auswählen und online zustimmen. Ablehnen meldet ab; Lesen oder Schließen einer Anleitung erfasst keine Zustimmung.
 
+**Rechtstexte bei der Registrierung prüfen**
+
+1. Das Registrierungsformular ausfüllen und Konto erstellen wählen. Sind Rechtstexte veröffentlicht, öffnet Cognis vor der Kontoerstellung den Zustimmungsdialog.
+2. Jeden Dokumentlink öffnen und die aktuelle Fassung lesen. Bei Zustimmung das zugehörige Kontrollkästchen auswählen. Erst wenn alle Kästchen ausgewählt sind, können Sie fortfahren.
+3. Absenden wählen, um die Registrierung fortzusetzen, oder mit Abbrechen zum Formular zurückkehren, ohne ein Konto zu erstellen.
+
 **Als Administrator entwerfen, prüfen und veröffentlichen**
 
 1. Den Rechtsbereich der Administration öffnen. Für ein unveröffentlichtes Dokument Hinzufügen wählen oder vorhandenes Markdown bearbeiten.

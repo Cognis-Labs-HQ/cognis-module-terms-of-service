@@ -14,6 +14,12 @@ Teks hukum publik dapat dibaca tanpa masuk. Persetujuan milik akun yang masuk; p
 2. Saat Cognis meminta persetujuan baru, buka setiap dokumen wajib. Pengguna lama dapat melihat perbandingan dengan versi yang pernah disetujui jika tersedia.
 3. Centang semua kotak wajib lalu kirim persetujuan saat daring. Menolak akan keluar dari akun; membaca dokumen atau menutup panduan tidak mencatat persetujuan.
 
+**Meninjau dokumen hukum saat mendaftar**
+
+1. Isi formulir pendaftaran lalu pilih Buat Akun. Jika ada dokumen hukum yang diterbitkan, Cognis membuka dialog persetujuan sebelum membuat akun.
+2. Buka tautan setiap dokumen, baca versi terkini, lalu centang kotaknya jika Anda setuju. Anda dapat melanjutkan setelah semua kotak dicentang.
+3. Pilih Kirim untuk meneruskan pendaftaran, atau Batal untuk kembali ke formulir tanpa membuat akun.
+
 **Menyusun, meninjau, dan menerbitkan sebagai administrator**
 
 1. Buka bagian Hukum di Administration. Pilih Tambah untuk dokumen yang belum diterbitkan, atau sunting Markdown yang ada.

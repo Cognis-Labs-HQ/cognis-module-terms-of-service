@@ -22,6 +22,10 @@ Tombol Buat akun membuka dialog persetujuan sebelum akun dibuat. Dialog menautka
 
 Dialog persetujuan langsung menampilkan dokumen yang diterbitkan dan kontrol persetujuan.
 
+## Menjelaskan persetujuan saat pendaftaran
+
+Panduan penggunaan menjelaskan cara membaca dokumen terbit, mengirim persetujuan, atau kembali ke formulir pendaftaran.
+
 ## Komit
 
 - [3de6935](https://github.com/Cognis-Labs-HQ/cognis-module-terms-of-service/commit/3de6935c29dc3aac524c62f287932d60a0f9708d)

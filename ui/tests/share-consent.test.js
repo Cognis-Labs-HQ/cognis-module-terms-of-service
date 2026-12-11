@@ -90,6 +90,27 @@ test("the legal provider owns the guest prompt and returns a response only after
     });
     assert.equal(await respond({ id: "fixture:other" }), null);
     assert.equal(prompts.length, 0);
+    const translate = translations.t;
+    const missingTranslation = Object.assign(
+        new Error("missing_translation:module.terms.of.service.consent.title"),
+        { code: "missing_translation" },
+    );
+    translations.t = (key) => {
+        if (key === "module.terms.of.service.consent.title")
+            throw missingTranslation;
+        return translate(key);
+    };
+    try {
+        await assert.rejects(
+            respond(),
+            (error) => error === missingTranslation,
+        );
+        assert.equal(prompts.length, 0);
+        assert.deepEqual(toasts, []);
+    } finally {
+        translations.t = translate;
+    }
+    styles.length = 0;
     const decision = await respond();
     assert.equal(decision.status, "ready");
     assert.equal(decision.response, "fixture-revision");

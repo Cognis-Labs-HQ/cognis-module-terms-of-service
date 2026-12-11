@@ -65,6 +65,27 @@ test("registration uses the shared styled consent dialog before collecting publi
         popup.actions.map(({ id }) => id),
         ["cancel", "submit"],
     );
+    assert.deepEqual(popup.headerActions ?? [], []);
+
+    const submit = { disabled: false };
+    const documentSelections = documents.map(() =>
+        Object.assign(new EventTarget(), { checked: false }),
+    );
+    const overlay = {
+        querySelector: (selector) =>
+            selector === '[data-popup-action="submit"]' ? submit : null,
+        querySelectorAll: (selector) =>
+            selector === "[data-consent-document]" ? documentSelections : [],
+    };
+    popup.onOpen(overlay);
+    assert.equal(submit.disabled, true);
+    for (const selection of documentSelections) {
+        assert.equal(submit.disabled, true);
+        selection.checked = true;
+        selection.dispatchEvent(new Event("change"));
+    }
+    assert.equal(submit.disabled, false);
+    assert.equal(popup.onAction("submit", overlay), true);
     assert.ok(styles.some((path) => path.endsWith("/styles/legal.css")));
     assert.ok(styles.includes("choice-checkbox.css"));
     assert.ok(styles.includes("state-pill.css"));
