@@ -3,6 +3,9 @@ const offlineHost = createOfflineHost();
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { readFileSync } from "node:fs";
+
+let locale = "en";
 const links = new Map();
 const capabilities = new Map();
 const requests = [];
@@ -42,7 +45,20 @@ capabilities.set("ui:reuse", {
                 }),
             };
         },
-        createI18n: async () => ({ locale: "en", t: (key) => key }),
+        createI18n: async () => {
+            const xml = readFileSync(
+                new URL(`../languages/${locale}/strings.xml`, import.meta.url),
+                "utf8",
+            );
+            const strings = new Map(
+                [
+                    ...xml.matchAll(
+                        /<string name="([^"]+)">([^<]*)<\/string>/g,
+                    ),
+                ].map((match) => [match[1], match[2]]),
+            );
+            return { locale, t: (key) => strings.get(key) };
+        },
         openPopup: () => assert.fail("Accepted consent must not prompt"),
         escapeHtml: String,
     }),
@@ -78,6 +94,29 @@ test("import is inert and cached providers remount with owned cleanup", async ()
         assert.equal(links.size, 1);
         assert.equal([...links.values()][0].target, "_blank");
         assert.deepEqual([...links.values()][0].contexts, ["application"]);
+        for (const [language, label] of Object.entries({
+            ja: "利用規約（ToS）",
+            de: "Nutzungsbedingungen (ToS)",
+            id: "Ketentuan Layanan (ToS)",
+            en: "Terms of Service (ToS)",
+        })) {
+            locale = language;
+            window.dispatchEvent(new Event("cognis:route-will-change"));
+            await new Promise((resolve) => setImmediate(resolve));
+            assert.equal(links.size, 1);
+            assert.equal(
+                links.get("terms-of-service:terms-of-service").label,
+                label,
+            );
+        }
+        const refresh = capabilities.get("terms-of-service:refreshFooterLinks");
+        const linkId = "terms-of-service:terms-of-service";
+        const original = links.get(linkId);
+        await refresh();
+        assert.equal(links.get(linkId), original);
+        await refresh({ forceRender: true });
+        assert.notEqual(links.get(linkId), original);
+        assert.deepEqual(links.get(linkId), original);
         for (const event of ["popstate", "pageshow"]) {
             links.clear();
             window.dispatchEvent(new Event(event));

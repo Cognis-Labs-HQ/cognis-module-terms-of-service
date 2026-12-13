@@ -38,7 +38,7 @@ Pendaftaran memerlukan `auth:onboarding`, beserta kontrak host untuk perbedaan d
 
 ### Penerbitan dan pembacaan
 
-Composer mengelola tata letak dan navigasi judul. Pembaca anonim mendapat bingkai dokumen tanpa kontrol akun; pengguna masuk mendapat shell biasa. Footer hanya memuat dokumen terbit. `?view=changes` meminta perbandingan versi yang disetujui akun dengan terbaru melalui `ui:documentDiff`.
+Composer mengelola tata letak dan navigasi judul. Pembaca anonim mendapat bingkai dokumen tanpa kontrol akun; pengguna masuk mendapat shell biasa. Footer hanya memuat dokumen terbit. `?view=changes` meminta perbandingan versi yang disetujui akun dengan terbaru melalui `ui:documentDiff`. Modul mengambil label tautan footer dari katalognya sesuai bahasa antarmuka.
 
 Editor memisahkan Markdown tertunda dari teks terbit. Simpan menerbitkan, Buang memulihkan; menutup/menghapus editor memakai perlindungan perubahan dan tidak menghapus versi terbit yang tidak berubah. Laporan menyediakan pencarian akun, filter Semua/Disetujui/Tertunda, halaman sepuluh baris, serta hash disetujui/terbaru. Penerbitan menghitung ulang laporan; laporan terlihat diperbarui tiap lima detik.
 
