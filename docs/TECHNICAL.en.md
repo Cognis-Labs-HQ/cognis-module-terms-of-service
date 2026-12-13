@@ -38,7 +38,7 @@ The module requires `auth:onboarding` for registration and host contracts for do
 
 ### Publication and reading
 
-Composer owns layout and heading navigation. Anonymous readers receive the document frame without account-dependent controls; authenticated readers receive the normal shell. Footer contributions include only published documents. `?view=changes` requests the signed-in account’s accepted-versus-latest comparison through `ui:documentDiff`.
+Composer owns layout and heading navigation. Anonymous readers receive the document frame without account-dependent controls; authenticated readers receive the normal shell. Footer contributions include only published documents. `?view=changes` requests the signed-in account’s accepted-versus-latest comparison through `ui:documentDiff`. The module resolves footer labels from its own catalog in the active interface language.
 
 Editors track staged Markdown separately from published content. Save publishes, Discard restores, and closing/removing an editor requires normal discard protection; removing the editor does not delete immutable published versions. Reports offer account search, All/Accepted/Outstanding filters, ten-row pagination and accepted/latest hashes. Publishing recalculates reports; visible reports refresh every five seconds.
 

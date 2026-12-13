@@ -56,25 +56,12 @@ export async function mountProvider(uiCtx) {
         }
     }
 
-    function syncFooterLinks(documents, i18n, { forceRender = false } = {}) {
+    function syncFooterLinks(documents, i18n, options = {}) {
         if (uiCtx.signal.aborted) return;
         const footerLinks = uiCtx.capabilities.get("ui:footerLinks");
         if (typeof footerLinks?.add !== "function") return;
         for (const document of documents) {
             const linkId = `terms-of-service:${document.slug}`;
-            let registered = footerLinks
-                .list?.()
-                .some((link) => link.id === linkId);
-            if (forceRender && footerLinkDisposers.has(document.slug)) {
-                footerLinkDisposers.get(document.slug)?.();
-                footerLinkDisposers.delete(document.slug);
-                registered = false;
-            }
-            if (footerLinkDisposers.has(document.slug) && registered) continue;
-            if (footerLinkDisposers.has(document.slug) && !registered) {
-                footerLinkDisposers.delete(document.slug);
-            }
-            if (registered) continue;
             const titleKey =
                 document.slug === "terms-of-service"
                     ? "terms"
@@ -84,6 +71,24 @@ export async function mountProvider(uiCtx) {
             const label = i18n.t(
                 `module.terms.of.service.document.${titleKey}`,
             );
+            let registered = footerLinks
+                .list?.()
+                .find((link) => link.id === linkId);
+
+            const forceRender =
+                options.forceRender ||
+                (registered &&
+                    (registered.label !== label ||
+                        registered.href !== document.path));
+            if (forceRender && footerLinkDisposers.has(document.slug)) {
+                footerLinkDisposers.get(document.slug)?.();
+                footerLinkDisposers.delete(document.slug);
+                registered = undefined;
+            }
+            if (footerLinkDisposers.has(document.slug) && !registered) {
+                footerLinkDisposers.delete(document.slug);
+            }
+            if (registered) continue;
             try {
                 footerLinkDisposers.set(
                     document.slug,

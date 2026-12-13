@@ -38,7 +38,7 @@ Für Registrierung ist `auth:onboarding` erforderlich, außerdem Host-Verträge 
 
 ### Veröffentlichung und Lesen
 
-Composer verwaltet Layout und Überschriftennavigation. Anonyme Leser erhalten den Dokumentrahmen ohne kontogebundene Funktionen, angemeldete die normale Oberfläche. Fußzeilen enthalten nur veröffentlichte Dokumente. `?view=changes` fordert über `ui:documentDiff` den Vergleich der akzeptierten mit der neuesten Fassung an.
+Composer verwaltet Layout und Überschriftennavigation. Anonyme Leser erhalten den Dokumentrahmen ohne kontogebundene Funktionen, angemeldete die normale Oberfläche. Fußzeilen enthalten nur veröffentlichte Dokumente. `?view=changes` fordert über `ui:documentDiff` den Vergleich der akzeptierten mit der neuesten Fassung an. Die Beschriftungen der Fußzeilenlinks stammen aus dem Modulkatalog für die aktive Anzeigesprache.
 
 Editoren trennen gestuftes Markdown vom veröffentlichten Text. Speichern veröffentlicht, Verwerfen stellt wieder her; Schließen/Entfernen beachtet den üblichen Änderungsschutz und löscht keine unveränderlichen Versionen. Berichte bieten Kontosuche, Alle/Akzeptiert/Ausstehend, zehnzeilige Seiten und akzeptierte/aktuelle Hashes. Veröffentlichung berechnet Berichte neu; sichtbare Berichte aktualisieren sich alle fünf Sekunden.
 
