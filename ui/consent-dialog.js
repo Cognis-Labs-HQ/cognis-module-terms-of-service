@@ -24,8 +24,8 @@ export async function openConsentDialog({
     ]);
     return openPopup({
         signal,
-        title: i18n.t("module.terms.of.service.consent.title"),
-        body: `<p>${escapeHtml(i18n.t("module.terms.of.service.consent.prompt"))}</p>
+        title: i18n.translate("module.terms.of.service.consent.title"),
+        body: `<p>${escapeHtml(i18n.translate("module.terms.of.service.consent.prompt"))}</p>
                 <div class="terms-of-service-consent-cards">${pendingDocuments
                     .map(
                         (
@@ -33,9 +33,9 @@ export async function openConsentDialog({
                         ) => `<label class="terms-of-service-consent-card">
                             <input class="choice-checkbox" type="checkbox" data-consent-document="${escapeHtml(document.slug ?? document.path)}">
                             <div class="terms-of-service-consent-content">
-                                <div class="terms-of-service-consent-title"><strong>${escapeHtml(i18n.t(document.titleKey ?? `module.terms.of.service.document.${document.slug === "terms-of-service" ? "terms" : document.slug === "privacy-policy" ? "privacy" : "eula"}`))}</strong>
-                                <span class="state-pill pill-active">${escapeHtml(i18n.t(`module.terms.of.service.consent.${document.state ?? "new"}`))}</span></div>
-                                <div class="terms-of-service-consent-read">${escapeHtml(i18n.t("module.terms.of.service.consent.read.latest"))} <a href="${escapeHtml(`${document.path}${document.consentedVersion ? "?view=changes" : ""}`)}" target="_blank" rel="noopener noreferrer">${escapeHtml(i18n.t("module.terms.of.service.consent.here"))}</a></div>
+                                <div class="terms-of-service-consent-title"><strong>${escapeHtml(i18n.translate(document.titleKey ?? `module.terms.of.service.document.${document.slug === "terms-of-service" ? "terms" : document.slug === "privacy-policy" ? "privacy" : "eula"}`))}</strong>
+                                <span class="state-pill pill-active">${escapeHtml(i18n.translate(`module.terms.of.service.consent.${document.state ?? "new"}`))}</span></div>
+                                <div class="terms-of-service-consent-read">${escapeHtml(i18n.translate("module.terms.of.service.consent.read.latest"))} <a href="${escapeHtml(`${document.path}${document.consentedVersion ? "?view=changes" : ""}`)}" target="_blank" rel="noopener noreferrer">${escapeHtml(i18n.translate("module.terms.of.service.consent.here"))}</a></div>
                             </div>
                         </label>`,
                     )
@@ -73,7 +73,9 @@ export async function openConsentDialog({
                 .querySelector('[data-popup-action="decline"]')
                 ?.setAttribute(
                     "title",
-                    i18n.t("module.terms.of.service.consent.decline.hint"),
+                    i18n.translate(
+                        "module.terms.of.service.consent.decline.hint",
+                    ),
                 );
         },
         onAction(actionId, overlay) {
@@ -89,7 +91,9 @@ export async function openConsentDialog({
                     );
                 }
                 showToast(
-                    i18n.t("module.terms.of.service.consent.select.all.error"),
+                    i18n.translate(
+                        "module.terms.of.service.consent.select.all.error",
+                    ),
                     { variant: "error" },
                 );
                 return false;
@@ -101,7 +105,7 @@ export async function openConsentDialog({
                 ? [
                       {
                           id: "cancel",
-                          label: i18n.t("ui.reuse.cancel"),
+                          label: i18n.translate("ui.reuse.cancel"),
                           variant: "neutral",
                       },
                   ]
@@ -110,14 +114,14 @@ export async function openConsentDialog({
                 ? [
                       {
                           id: "delete",
-                          label: i18n.t(
+                          label: i18n.translate(
                               "module.terms.of.service.consent.delete.account",
                           ),
                           variant: "cancel",
                       },
                       {
                           id: "decline",
-                          label: i18n.t(
+                          label: i18n.translate(
                               "module.terms.of.service.consent.decline",
                           ),
                           variant: "cancel",
@@ -126,7 +130,7 @@ export async function openConsentDialog({
                 : []),
             {
                 id: "submit",
-                label: i18n.t("module.terms.of.service.consent.submit"),
+                label: i18n.translate("module.terms.of.service.consent.submit"),
                 variant: "confirm",
             },
         ],

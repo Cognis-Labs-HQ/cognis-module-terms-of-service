@@ -2,7 +2,7 @@
     "id": "terms-of-service",
     "uuid": "e6f133ec-ccd9-4dbb-96bd-1ccf52a359de",
     "name": "module.terms.of.service.name",
-    "version": "1.6.31",
+    "version": "1.6.32",
     "class": "extension",
     "privileged": true,
     "coreApiVersion": "v1",
@@ -47,7 +47,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "aab4adcc37d3b74d300124ce2f0cd853c3f92b54ed4a8abe814b3c0ad3e59edf"
+            "sha256": "810c5da3e03ba43340d699ba5cfb7159f31ca25aaf745aea20778eaa2f7b0139"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -311,11 +311,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "5cd03fb4648eca1edbe1d09cbc1ff4cc2656bd6f4f565f00b0186045f4b2b4ac"
+            "sha256": "8ddaab6b1752687e54c988b77dfa6451d6e3d10b81428b5a103e1c5b89b1c57f"
         },
         {
             "path": "package.json",
-            "sha256": "cf077e561d5dca30f38fdbbef6cfeead129573f1662aaaa55836a67ac051c00b"
+            "sha256": "14c62e58c7803cc83db02eec55e12629835229da0fbce16db06750b43ef8bc68"
         },
         {
             "path": "routes.json",
@@ -359,7 +359,7 @@
         },
         {
             "path": "tooling/reuse/ambiguous-names.js",
-            "sha256": "a1b37d839e684e5dd73076e80a8338c5b820cb6a3bac2ffa9a3bdc8a13368e89"
+            "sha256": "0212e2223a8d28f31c2406ea48b09bbfa4ca3719d17eab3606a7cc38f5685e1e"
         },
         {
             "path": "tooling/reuse/source-files.js",
@@ -375,11 +375,11 @@
         },
         {
             "path": "tooling/tests/ambiguous-names.check.js",
-            "sha256": "90a9fb3da826889e7579c4293eb59f8a7454c95241348cdd71d9946d1cda63a5"
+            "sha256": "1769e313967a90269cb9f8b5ffe0b5f4f6367555874ad04e34ccc382d3a8a064"
         },
         {
             "path": "tooling/tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+            "sha256": "296260f50d95cd2e0afae881f24099882564a647be84859ac66225c671dc7d32"
         },
         {
             "path": "tooling/tests/logging-boundary.check.js",
@@ -387,19 +387,19 @@
         },
         {
             "path": "ui/app.js",
-            "sha256": "11faedb33a4cd2a5954f9277fa26e47b7d71ebeb8e3ff053129751f9a5ed1bb1"
+            "sha256": "d8407934bcfa3b058ea9a0e109674891d023026cc6d6e6678f318a4cf122e003"
         },
         {
             "path": "ui/auth-footer.js",
-            "sha256": "2921a9f9af6d1cf0c046ba556d6343e0e0279e5a24b3f4d9c61dbc19217963c8"
+            "sha256": "764d6c261c626439dc46009e103c646772bd0f0e64ea9b33e1e74c1f27f89720"
         },
         {
             "path": "ui/consent-dialog.js",
-            "sha256": "37898a240cf07c53df61ef90305807da451eed261f1be072dbd1e31e4cbc8755"
+            "sha256": "fff072999aefb81129ea973f62cf1c54c1ee9862063fbf8cd1b829b2300651f3"
         },
         {
             "path": "ui/consent-enforcement.js",
-            "sha256": "caf73e635ba4b4575e6598312796869afdbcd7238580fb8ed665f78465b27c45"
+            "sha256": "8d55936bd150180562787d2285f194a635c8af2d70868e28719f705f44bcdfdc"
         },
         {
             "path": "ui/index.html",
@@ -427,15 +427,19 @@
         },
         {
             "path": "ui/registration-consent.js",
-            "sha256": "bd02d23200b4bbe9e23eaebceb180770899c7cee2753c78cde45b88aa97e3d46"
+            "sha256": "01f94910bad44ef7a78e015aebd21bce8c89d2108cbe4fc33f238542ca39891d"
         },
         {
             "path": "ui/reuse/resources.js",
             "sha256": "7bfd7951680c4c2cb1aaab074c308bc2f0decb1d4af234170702615b458e211c"
         },
         {
+            "path": "ui/reuse/translation-resolver.js",
+            "sha256": "f2f59a4b66f5532d9c609ff728ad3e02f743c0f67cc48897da041a4b7cb1b8e3"
+        },
+        {
             "path": "ui/share-consent.js",
-            "sha256": "a83d8cb702eec17cb8c0e61a8497ce93cb5b8f95ab3365cf6264f116cb43f788"
+            "sha256": "d3570e2068c5f2be472fc6d5269e35c23aca53c259908d83941501e92d863f60"
         },
         {
             "path": "ui/styles/legal.css",
@@ -443,7 +447,7 @@
         },
         {
             "path": "ui/tests/admin-drafts.test.js",
-            "sha256": "9e531dc45407dea6eec139cd8d4f85ae8f867f71e51fb1d687e7610f999a47be"
+            "sha256": "612c5338ecaf1ee5b3fd79437d654d3892881462c103cf5b92c976669f5d1e50"
         },
         {
             "path": "ui/tests/admin-tutorials.test.js",
@@ -451,15 +455,15 @@
         },
         {
             "path": "ui/tests/auth-footer.test.js",
-            "sha256": "3a954cff9569d4326f5403e250bb6bf6ac5bfbaf1943e3f693e6a161e627514e"
+            "sha256": "9a2d6761a422e4421bc87292c985e1370209ad89fd7f8c90d27a759bb1797212"
         },
         {
             "path": "ui/tests/consent-footer-failures.test.js",
-            "sha256": "bc6a54b5267ad7cd346f9652665aa21e642a23b62d4f07857cd8ee2a24373dca"
+            "sha256": "ff0c8c539883ecb59fdec5ffef70bdc76f38a2d0c7db82171fbe688ea7361ead"
         },
         {
             "path": "ui/tests/legal-ui.test.js",
-            "sha256": "573ca2d86f7b5a71a8becd833cc481151741cbc9dcf7ff0ee6909408783eb135"
+            "sha256": "65b387ad1dcaa9d59a78429b9057061b6d0870beb42b0b6bd330544ab47b437d"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -471,15 +475,15 @@
         },
         {
             "path": "ui/tests/provider-lifecycle.test.js",
-            "sha256": "2dd62ec0a353f18cdc42d5994183a72fea8852443e742b002144891d6977b5c7"
+            "sha256": "1a09067e1840fe767550452f95afec14f4728daa62b3d72eb669644d303cbd95"
         },
         {
             "path": "ui/tests/public-page-lifecycle.test.js",
-            "sha256": "e0ad59ed472f47b8fab78c64d40832ea930a1803b04fff48fbd4062fb9171b93"
+            "sha256": "9dbdfbc210ec10d728aba1bcf93aaf843a162857747aace46de7951567d925b7"
         },
         {
             "path": "ui/tests/registration-consent.test.js",
-            "sha256": "721663c9cd3627de002e107dc69a401ba804763b22d5775c77debafbdcdf7712"
+            "sha256": "c65093630d5782a9a57519f6ba3c3a257a11f3571f8df40db727f566a7d596cb"
         },
         {
             "path": "ui/tests/reuse/offline-context.js",
@@ -487,7 +491,11 @@
         },
         {
             "path": "ui/tests/share-consent.test.js",
-            "sha256": "e3ff282269dd477158087267d0fd1fb9768908538a2a4d0e6fd352a0096b28e5"
+            "sha256": "5fa5a712adf31ab87151e3651d78296163f9dbaa5e711c3c2b534849e2de950f"
+        },
+        {
+            "path": "ui/tests/translation-resolver.test.js",
+            "sha256": "a029abc5328911dcfc391751f640e0aaf34ada97770185c9920abe0a92b0e336"
         },
         {
             "path": "ui/tests/tutorials.test.js",

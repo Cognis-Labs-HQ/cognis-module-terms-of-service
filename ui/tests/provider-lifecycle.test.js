@@ -57,7 +57,7 @@ capabilities.set("ui:reuse", {
                     ),
                 ].map((match) => [match[1], match[2]]),
             );
-            return { locale, t: (key) => strings.get(key) };
+            return { locale, translate: (key) => strings.get(key) };
         },
         openPopup: () => assert.fail("Accepted consent must not prompt"),
         escapeHtml: String,

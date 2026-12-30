@@ -21,7 +21,7 @@ const modules = {
     "i18n.js": {
         createI18n: async () => {
             if (translationWait) await translationWait;
-            return { locale: "en", t: (key) => key };
+            return { locale: "en", translate: (key) => key };
         },
         applyDocumentTitle: () => events.push("title"),
     },
@@ -89,7 +89,7 @@ const { mount, createAdminSection } = await import("../app.js");
 test("Legal administration remains discoverable after module styles load", async () => {
     assert.ok(events.includes("legal-styles"));
     const section = createAdminSection({
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         apiFetch: async () => Response.json({ data: [] }),
     });
     await section.dataReady;

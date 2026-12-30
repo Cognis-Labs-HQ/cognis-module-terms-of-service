@@ -48,7 +48,8 @@ globalThis[Symbol.for("cognis.uiCtx")] = {
                                           );
                                           return {
                                               locale: "en",
-                                              t: (key) => labels.get(key) ?? "",
+                                              translate: (key) =>
+                                                  labels.get(key) ?? "",
                                           };
                                       },
                                   },

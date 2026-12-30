@@ -89,7 +89,7 @@ const capabilities = new Map([
                     translationLoads++;
                     return {
                         locale: "fr",
-                        t(key) {
+                        translate(key) {
                             const value = english.get(key);
                             if (value) return value;
                             throw new Error(`missing_translation:${key}`);

@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { createOfflineConsent } from "./offline-consent.js";
 import { openConsentDialog } from "./consent-dialog.js";
 import { importReuseModule } from "./reuse/resources.js";
@@ -68,7 +69,7 @@ export async function mountProvider(uiCtx) {
                     : document.slug === "privacy-policy"
                       ? "privacy"
                       : "eula";
-            const label = i18n.t(
+            const label = i18n.translate(
                 `module.terms.of.service.document.${titleKey}`,
             );
             let registered = footerLinks
@@ -162,11 +163,13 @@ export async function mountProvider(uiCtx) {
             footerRefreshPromise = (async () => {
                 const status = await consentStatus();
                 if (!status) return;
-                const i18n = await createI18n({
-                    componentStringBaseUrls: [
-                        "/static/modules/terms-of-service/languages",
-                    ],
-                });
+                const i18n = normalizeTranslationResolver(
+                    await createI18n({
+                        componentStringBaseUrls: [
+                            "/static/modules/terms-of-service/languages",
+                        ],
+                    }),
+                );
                 syncFooterLinks(status.documents, i18n, { forceRender });
             })().finally(() => {
                 footerRefreshPromise = undefined;
@@ -199,20 +202,24 @@ export async function mountProvider(uiCtx) {
     async function deleteCurrentAccount(i18n) {
         let password = "";
         const result = await openPopup({
-            title: i18n.t("module.terms.of.service.consent.delete.account"),
-            body: `<label>${escapeHtml(i18n.t("module.terms.of.service.consent.password"))}
+            title: i18n.translate(
+                "module.terms.of.service.consent.delete.account",
+            ),
+            body: `<label>${escapeHtml(i18n.translate("module.terms.of.service.consent.password"))}
             <input class="form-builder-input" type="password" autocomplete="current-password" data-delete-account-password>
         </label>`,
             variant: "danger",
             actions: [
                 {
                     id: "cancel",
-                    label: i18n.t("module.terms.of.service.action.cancel"),
+                    label: i18n.translate(
+                        "module.terms.of.service.action.cancel",
+                    ),
                     variant: "neutral",
                 },
                 {
                     id: "confirm",
-                    label: i18n.t(
+                    label: i18n.translate(
                         "module.terms.of.service.consent.delete.account",
                     ),
                     variant: "cancel",
@@ -272,7 +279,9 @@ export async function mountProvider(uiCtx) {
                     );
                     if (status.accepted && !status.required) {
                         uiCtx.capabilities.get("ui:showToast")?.(
-                            i18n.t("module.terms.of.service.consent.recorded"),
+                            i18n.translate(
+                                "module.terms.of.service.consent.recorded",
+                            ),
                             { variant: "success" },
                         );
                         return true;
@@ -287,7 +296,7 @@ export async function mountProvider(uiCtx) {
                             );
                         }
                         showToast(
-                            i18n.t(
+                            i18n.translate(
                                 "module.terms.of.service.consent.select.all.error",
                             ),
                             { variant: "error" },
@@ -336,11 +345,13 @@ export async function mountProvider(uiCtx) {
     async function enforceAuthenticatedConsent() {
         const status = await consentStatus();
         if (!status) return { requiresSetup: false };
-        const i18n = await createI18n({
-            componentStringBaseUrls: [
-                "/static/modules/terms-of-service/languages",
-            ],
-        });
+        const i18n = normalizeTranslationResolver(
+            await createI18n({
+                componentStringBaseUrls: [
+                    "/static/modules/terms-of-service/languages",
+                ],
+            }),
+        );
         syncFooterLinks(status.documents, i18n);
         if (
             LEGAL_DOCUMENT_PATHS.has(location.pathname) ||

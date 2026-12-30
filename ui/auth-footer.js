@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { importReuseModule, uiCtx } from "./reuse/resources.js";
 import { createOfflineConsent } from "./offline-consent.js";
 
@@ -13,9 +14,13 @@ const DOCUMENTS = [
 ];
 
 export async function listAuthFooterLinks() {
-    const i18n = await createI18n({
-        componentStringBaseUrls: ["/static/modules/terms-of-service/languages"],
-    });
+    const i18n = normalizeTranslationResolver(
+        await createI18n({
+            componentStringBaseUrls: [
+                "/static/modules/terms-of-service/languages",
+            ],
+        }),
+    );
     const response = await apiFetch("/api/v1/modules/terms-of-service/public", {
         suppressAccessDeniedEvent: true,
     });
@@ -33,7 +38,9 @@ export async function listAuthFooterLinks() {
         id: document.slug,
         side: "right",
         href: `/${document.slug}`,
-        label: i18n.t(`module.terms.of.service.document.${document.titleKey}`),
+        label: i18n.translate(
+            `module.terms.of.service.document.${document.titleKey}`,
+        ),
         target: "_blank",
     }));
 }

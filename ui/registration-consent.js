@@ -1,9 +1,11 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { openConsentDialog } from "./consent-dialog.js";
 import { importReuseModule, uiCtx } from "./reuse/resources.js";
 
 const { apiFetch } = await importReuseModule("api-client.js");
 
-export async function prepareRegistration({ i18n, signal }) {
+export async function prepareRegistration({ i18n: hostI18n, signal }) {
+    const i18n = normalizeTranslationResolver(hostI18n);
     const response = await apiFetch("/api/v1/modules/terms-of-service/public", {
         signal,
     });
