@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { openConsentDialog } from "./consent-dialog.js";
 import { importReuseModule } from "./reuse/resources.js";
 
@@ -17,11 +18,13 @@ export function mountProvider(ctx) {
             const lifetime = signal
                 ? AbortSignal.any([ctx.signal, signal])
                 : ctx.signal;
-            const i18n = await createI18n({
-                componentStringBaseUrls: [
-                    "/static/modules/terms-of-service/languages",
-                ],
-            });
+            const i18n = normalizeTranslationResolver(
+                await createI18n({
+                    componentStringBaseUrls: [
+                        "/static/modules/terms-of-service/languages",
+                    ],
+                }),
+            );
             if (lifetime.aborted) return { status: "cancelled" };
             const action = await openConsentDialog({
                 ctx,
@@ -35,7 +38,7 @@ export function mountProvider(ctx) {
                       response: revision,
                       onSubmitted: () =>
                           ctx.capabilities.get("ui:showToast")?.(
-                              i18n.t(
+                              i18n.translate(
                                   "module.terms.of.service.consent.recorded",
                               ),
                               { variant: "success" },

@@ -36,7 +36,7 @@ test("legal editors use Cognis utilities and standard action variants", () => {
     assert.match(source, /createUnsavedChangesBar/);
     assert.match(
         source,
-        /createCollapsibleSectionComposer\(\{[\s\S]*detailsLabel: i18n\.t\("module\.terms\.of\.service\.action\.details"\)/,
+        /createCollapsibleSectionComposer\(\{[\s\S]*detailsLabel: i18n\.translate\("module\.terms\.of\.service\.action\.details"\)/,
     );
     assert.match(source, /renderInfoTooltip/);
     assert.match(
@@ -56,7 +56,7 @@ test("legal editors use Cognis utilities and standard action variants", () => {
     assert.match(source, /await openPopup\(\{/);
     assert.match(source, /controlsHtml:/);
     assert.match(source, /contentHtml:/);
-    assert.match(source, /title: i18n\.t/);
+    assert.match(source, /title: i18n\.translate/);
     assert.doesNotMatch(source, /terms-of-service-tabs|collapseIconMarkup/);
     assert.match(source, /function documentsMarkup[\s\S]*renderInfoTooltip/);
     assert.match(legalStyles, /terms-of-service-compose-pane\[hidden\]/);
@@ -207,7 +207,7 @@ test("authentication pages receive links to public legal routes", () => {
     assert.match(authFooter, /href: `\/\$\{document\.slug\}`/);
     assert.match(authFooter, /terms-of-service\/public"/);
     assert.match(authFooter, /publishedSlugs\.has\(document\.slug\)/);
-    assert.match(authFooter, /label: i18n\.t/);
+    assert.match(authFooter, /label: i18n\.translate/);
 });
 
 test("admin contribution follows the Administration sub-composer contract", () => {

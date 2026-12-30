@@ -45,7 +45,10 @@ const { prepareRegistration, completeRegistration } =
 
 test("registration uses the shared styled consent dialog before collecting published versions", async () => {
     const signal = new AbortController().signal;
-    const prepared = await prepareRegistration({ i18n: { t: String }, signal });
+    const prepared = await prepareRegistration({
+        i18n: { translate: String },
+        signal,
+    });
     assert.deepEqual(prepared, {
         "terms-of-service": "terms-v1",
         eula: "eula-v1",
@@ -92,14 +95,14 @@ test("registration uses the shared styled consent dialog before collecting publi
 
     popupAction = "cancel";
     assert.equal(
-        await prepareRegistration({ i18n: { t: String }, signal }),
+        await prepareRegistration({ i18n: { translate: String }, signal }),
         false,
     );
 
     published = [];
     const before = popups.length;
     assert.deepEqual(
-        await prepareRegistration({ i18n: { t: String }, signal }),
+        await prepareRegistration({ i18n: { translate: String }, signal }),
         {},
     );
     assert.equal(popups.length, before);

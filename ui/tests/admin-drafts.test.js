@@ -114,7 +114,7 @@ async function fixture(context) {
     };
     const requests = [];
     const section = createAdminSection({
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         apiFetch: async (path, options) => {
             requests.push({ path, options });
             return Response.json({ data: [] });

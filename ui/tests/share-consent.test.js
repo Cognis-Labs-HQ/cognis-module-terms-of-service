@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const prompts = [];
 const styles = [];
-const translations = { t: (key) => key };
+const translations = { translate: (key) => key };
 const resources = {
     "i18n.js": { createI18n: async () => translations },
     "page-styles.js": { ensurePageStylesheet: async (url) => styles.push(url) },
@@ -90,12 +90,12 @@ test("the legal provider owns the guest prompt and returns a response only after
     });
     assert.equal(await respond({ id: "fixture:other" }), null);
     assert.equal(prompts.length, 0);
-    const translate = translations.t;
+    const translate = translations.translate;
     const missingTranslation = Object.assign(
         new Error("missing_translation:module.terms.of.service.consent.title"),
         { code: "missing_translation" },
     );
-    translations.t = (key) => {
+    translations.translate = (key) => {
         if (key === "module.terms.of.service.consent.title")
             throw missingTranslation;
         return translate(key);
@@ -108,7 +108,7 @@ test("the legal provider owns the guest prompt and returns a response only after
         assert.equal(prompts.length, 0);
         assert.deepEqual(toasts, []);
     } finally {
-        translations.t = translate;
+        translations.translate = translate;
     }
     styles.length = 0;
     const decision = await respond();
